@@ -177,7 +177,8 @@
                 // 'focus' holds the area clicked in the legend (null = show all)
                 "params": [{ "name": "focus", "value": null }],
                 "encoding": {
-                    "x": { "field": "year", "type": "quantitative",
+                    // zero: false stops the 2017 rule layer from stretching the axis back to year 0
+                    "x": { "field": "year", "type": "quantitative", "scale": { "zero": false, "nice": false },
                            "axis": { "title": null, "format": "d", "tickCount": 5, "grid": false } }
                 },
                 "layer": [
