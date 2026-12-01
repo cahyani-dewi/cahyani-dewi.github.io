@@ -1,0 +1,32 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "Poor health is concentrated in the south Wales valleys",
+    "subtitle": "% of people in bad or very bad health (age-standardised), Census 2021. Source: ONS",
+    "anchor": "start"
+  },
+  "config": {"view": {"stroke": "transparent"}},
+  "width": 420, "height": 480,
+  "projection": {"type": "mercator"},
+  "data": {"url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/topo_lad.json",
+           "format": {"type": "topojson", "feature": "lad"}},
+  "transform": [{
+    "lookup": "properties.LAD13CD",
+    "from": {"data": {"url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/poor_health_2021.csv"},
+             "key": "la_code",
+             "fields": ["la_name", "pct_bad_health", "pct_good_health"]}
+  }],
+  "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.6},
+  "encoding": {
+    "color": {
+      "field": "pct_bad_health", "type": "quantitative",
+      "scale": {"scheme": "reds"},
+      "legend": {"title": "% bad health", "orient": "right"}
+    },
+    "tooltip": [
+      {"field": "la_name", "title": "Local authority"},
+      {"field": "pct_bad_health", "type": "quantitative", "title": "% bad or very bad health", "format": ".1f"},
+      {"field": "pct_good_health", "type": "quantitative", "title": "% good or very good health", "format": ".1f"}
+    ]
+  }
+}
