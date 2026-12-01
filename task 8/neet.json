@@ -1,15 +1,5 @@
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "title": {
-    "text": "One in five young Indonesians is not in work, education or training",
-    "subtitle": [
-      "Share of youth (15–24) not in employment, education or training (NEET), %. ILO estimates via World Bank.",
-      "Click a country in the legend (shift-click for more). Drag across the bottom chart to zoom."
-    ],
-    "anchor": "start",
-    "fontSize": 17,
-    "subtitleColor": "#555"
-  },
   "data": {
     "url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%208/neet_asean.csv"
   },
@@ -17,6 +7,19 @@
     {
       "width": 560,
       "height": 300,
+      "title": {
+        "text": {
+          "expr": "{'Indonesia':'One in five young Indonesians is not in work, education or training (21.6%, 2023)','Philippines':'Philippines: youth NEET fell from 26% in 2010 to 16.5% in 2024','Lao PDR':'Lao PDR: 22.5% of young people are NEET (2022), higher than Indonesia','Brunei':'Brunei: almost one in five young people is NEET (18.4%, 2025)','Myanmar':'Myanmar: 15.0% of young people were NEET in 2020','Thailand':'Thailand: about one in eight young people is NEET (12.4%, 2025)','Malaysia':'Malaysia: youth NEET fell from 18.8% in 2000 to 10.2% in 2022','Vietnam':'Vietnam: about one in ten young people is NEET (10.3%, 2024)','Cambodia':'Cambodia: 9.7% of young people are NEET (2025)','Singapore':'Singapore: the lowest in ASEAN, 6.5% of young people are NEET (2025)'}[(pick && pick.country) ? (isArray(pick.country) ? (length(pick.country) == 1 ? pick.country[0] : 'Indonesia') : pick.country) : 'Indonesia']"
+        },
+        "subtitle": [
+          "Share of youth (15–24) not in employment, education or training (NEET), %. ILO estimates via World Bank.",
+          "Click a country in the legend (shift-click for more, double-click the chart to clear). Drag across the bottom chart to zoom."
+        ],
+        "anchor": "start",
+        "fontSize": 17,
+        "subtitleColor": "#555",
+        "limit": 680
+      },
       "params": [
         {
           "name": "pick",
