@@ -321,38 +321,23 @@
             <h3>Wales: is Welsh-medium schooling where the Welsh speakers are?</h3>
             <p>Education is devolved to the Welsh Government, which aims for a million Welsh speakers by 2050. Schools are its main tool, so these two maps compare where Welsh-medium schools are with where Welsh is spoken.</p>
 
+            <!-- Map: wales GP and health -->
+            <div class="chart-block">
+            <h3>Wales: is GP capacity going where health is poorest?</h3>
+            <p>Health is also devolved to the Welsh Government. These two maps compare where GP practices are, and how many patients each GP serves, with where poor health is most common.</p>
+
             <!-- Map 1: coordinates map -->
             <div class="chart-block">
-                <h3>Coordinates map: schools by language of teaching</h3>
-                <p>Each dot is one of 1,390 state-funded schools, placed by its postcode and sized by its number of pupils. Gwynedd alone has 88 Welsh-medium schools, while Blaenau Gwent has one. Click a category in the legend to highlight it.</p>
+                <h3>Coordinates map: GP practices by patients per GP</h3>
+                <p>Each dot is one of nearly 390 GP practices, placed by its postcode and sized by its registered patients. Darker dots mean each GP serves more patients. Busy practices appear across Wales, but they cluster in the south, where 49 practices have 2,000 or more patients per GP. Click a band in the legend to highlight it.</p>
                 <figure id="Location9"></figure>
             </div>
 
             <!-- Map 2: choropleth -->
             <div class="chart-block">
-                <h3>Choropleth: share of people who can speak Welsh</h3>
-                <p>The same north-west to south-east split appears in the Census. Over half of people in Gwynedd and Anglesey speak Welsh, against fewer than one in ten in parts of the south-east. Hover over an area to see the rate for children aged 5 to 15 and the change since 2011.</p>
-                <figure id="Location10"></figure>
-                <p class="chart-note">Comment: Welsh is a majority language only in Gwynedd and Anglesey. In every area, children speak it at far higher rates than adults: schools are doing the work.</p>
-            </div>
-            <p class="chart-note">Sources: Welsh Government, Address list of schools; ONS Census 2021, table TS032 (Welsh language skills); Welsh Government, Welsh language in Wales (Census 2021). Postcodes converted to coordinates with postcodes.io.</p>
-
-            <!-- ===== Second pair: health and GP access ===== -->
-            <h3>Wales: is GP capacity going where health is poorest?</h3>
-            <p>Health is also devolved to the Welsh Government. These two maps compare where GP practices are, and how many patients each GP serves, with where poor health is most common.</p>
-
-            <!-- Map 3: coordinates map -->
-            <div class="chart-block">
-                <h3>Coordinates map: GP practices by patients per GP</h3>
-                <p>Each dot is one of nearly 390 GP practices, placed by its postcode and sized by its registered patients. Darker dots mean each GP serves more patients. Busy practices appear across Wales, but they cluster in the south, where 49 practices have 2,000 or more patients per GP. Click a band in the legend to highlight it.</p>
-                <figure id="Location9b"></figure>
-            </div>
-
-            <!-- Map 4: choropleth -->
-            <div class="chart-block">
                 <h3>Choropleth: share of people in bad or very bad health</h3>
                 <p>Poor health is twice as common in Merthyr Tydfil (9.5%) as in Gwynedd (4.7%). The five worst areas are all in the south Wales valleys. The figures are age-standardised, so this is not just because some areas are older. In those five areas each GP has about 1,360 patients, against about 1,205 in the five healthiest areas.</p>
-                <figure id="Location10b"></figure>
+                <figure id="Location10"></figure>
                 <p class="chart-note">Comment: Poor health is twice as common in the valleys as in Gwynedd, yet their GPs have only slightly fewer patients each. Capacity isn't following need.</p>
             </div>
             <p class="chart-note">Sources: ONS Census 2021, age-standardised general health by local authority; NHS Wales Shared Services Partnership, patients registered by practice (April 2021) and GP practice analysis (December 2021). GP numbers are a headcount, not full-time equivalents. Census 2021 took place during the COVID-19 pandemic. Postcodes converted to coordinates with postcodes.io.</p>
@@ -444,17 +429,14 @@
         let figure_8b_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%205/cancer_rate_scrape.json";
         vegaEmbed('#Location8b', figure_8b_spec, {actions: false});
 
-        // Task 7: coordinates map (schools) and choropleth (Welsh speakers)
-        let figure_9_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_coordinates.json";
+        // Task 7: coordinates map (GP practices) and choropleth (poor health)
+        let figure_9_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_gp_coordinates.json";
         vegaEmbed('#Location9', figure_9_spec, {actions: false});
-        let figure_10_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_choropleth.json";
+        let figure_10_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_health_choropleth.json";
         vegaEmbed('#Location10', figure_10_spec, {actions: false});
 
-        // Task 7: coordinates map (GP practices) and choropleth (poor health)
-        let figure_9b_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_gp_coordinates.json";
-        vegaEmbed('#Location9b', figure_9b_spec, {actions: false});
-        let figure_10b_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_health_choropleth.json";
-        vegaEmbed('#Location10b', figure_10b_spec, {actions: false});
+        // Task 7: 
+     
     </script>
 
     <!-- ===== Highlight the task tab you're reading ===== -->
