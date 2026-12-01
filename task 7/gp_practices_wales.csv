@@ -1,0 +1,390 @@
+practice_code,practice,area,health_board,patients,gps,patients_per_gp,pct_65plus,postcode,lat,lon
+W00005,Aber Medical Centre,Caerphilly,Aneurin Bevan,8941.0,5.0,1788.0,17.9,CF83 4AU,51.595941,-3.270527
+W00007,Caritas Surgery,Wrexham,Betsi Cadwaladr Uni,7773.0,5.0,1555.0,15.9,LL11 3NS,53.052675,-3.066294
+W00065,Uwchaled Medical Practice,Conwy,Betsi Cadwaladr Uni,2293.0,4.0,573.0,24.6,LL21 9UB,53.024667,-3.553907
+W00067,Argyle Medical Group,Pembrokeshire,Hywel Dda,22585.0,10.0,2258.0,23.8,SA72 6HL,51.692444,-4.937523
+W00076,Bradley'S Practice,Flintshire,Betsi Cadwaladr Uni,16072.0,14.0,1148.0,19.4,CH7 3PG,53.174674,-3.084803
+W00133,Ashgrove Medical Centre,Carmarthenshire,Hywel Dda,7726.0,2.0,3863.0,22.8,SA15 3JH,51.684479,-4.162497
+W00134,The Llwynhendy Health Centre,Carmarthenshire,Hywel Dda,10841.0,6.0,1807.0,18.8,SA14 9BN,51.681599,-4.123662
+W00141,Rosedale Medical Practice,Neath Port Talbot,Swansea Bay UHB,4580.0,5.0,916.0,17.2,SA12 7BJ,51.6061,-3.809478
+W00142,Amman Tawe Partnership,Carmarthenshire,Hywel Dda,7504.0,4.0,1876.0,22.0,SA18 1EG,51.793167,-3.885041
+W00143,4 Gwilym Road,Neath Port Talbot,Swansea Bay UHB,2988.0,4.0,747.0,23.3,SA9 2GH,51.799724,-3.81867
+W00144,Waterside Medical Practice,Neath Port Talbot,Swansea Bay UHB,5562.0,5.0,1112.0,16.1,SA11 2FP,51.623507,-3.827636
+W91002,Plas Meddyg,Denbighshire,Betsi Cadwaladr Uni,10380.0,11.0,944.0,24.5,LL15 1BP,53.114636,-3.307315
+W91003,Clarence Medical Centre,Denbighshire,Betsi Cadwaladr Uni,16219.0,10.0,1622.0,22.6,LL18 1DA,53.317065,-3.492542
+W91004,Strathmore Medical Practice,Wrexham,Betsi Cadwaladr Uni,13480.0,9.0,1498.0,23.6,LL11 2SA,53.05149,-2.991373
+W91005,Pendre Surgery,Flintshire,Betsi Cadwaladr Uni,10037.0,6.0,1673.0,21.9,CH8 7RS,53.272586,-3.218826
+W91006,Pen Y Maes Health Centre,Wrexham,Betsi Cadwaladr Uni,7785.0,2.0,3892.0,17.0,LL11 4UF,53.077963,-3.02854
+W91007,Cadwgan Surgery,Conwy,Betsi Cadwaladr Uni,11949.0,12.0,996.0,22.8,LL29 9NP,53.286644,-3.694245
+W91009,Healthy Prestatyn Iach,Denbighshire,Betsi Cadwaladr Uni,19963.0,10.0,1996.0,26.6,LL19 9LN,53.335341,-3.399796
+W91010,Canolfan Iechyd,Wrexham,Betsi Cadwaladr Uni,9298.0,9.0,1033.0,25.5,LL20 8RZ,52.970079,-3.163894
+W91013,Hope Family Med Centre,Flintshire,Betsi Cadwaladr Uni,9347.0,9.0,1039.0,21.5,LL12 9NL,53.115018,-3.033622
+W91014,Kinmel Bay Medical Centre,Conwy,Betsi Cadwaladr Uni,6752.0,6.0,1125.0,28.7,LL18 5AU,53.31162,-3.517975
+W91015,The Stables Medical Practice,Flintshire,Betsi Cadwaladr Uni,10120.0,4.0,2530.0,20.6,CH5 3PA,53.184124,-3.022638
+W91016,Bryn Darland Surgery,Wrexham,Betsi Cadwaladr Uni,5210.0,6.0,868.0,22.9,LL11 3SA,53.053486,-3.071044
+W91017,Pendre Surgery,Flintshire,Betsi Cadwaladr Uni,10952.0,10.0,1095.0,29.5,CH7 1SS,53.168256,-3.147126
+W91018,Roseneath Medical Practice,Flintshire,Betsi Cadwaladr Uni,10614.0,9.0,1179.0,24.1,CH7 3PG,53.174674,-3.084803
+W91019,Gardden Road Surgery,Wrexham,Betsi Cadwaladr Uni,8345.0,7.0,1192.0,18.5,LL14 2EN,53.008737,-3.049785
+W91021,Marches Medical Practice,Flintshire,Betsi Cadwaladr Uni,15321.0,17.0,901.0,20.3,CH4 0NR,53.165232,-2.993455
+W91022,Plas Y Bryn Medical Centre,Wrexham,Betsi Cadwaladr Uni,12834.0,13.0,987.0,18.0,LL13 7DE,53.042888,-2.995516
+W91023,Pen Y Bont Surgery,Denbighshire,Betsi Cadwaladr Uni,4738.0,4.0,1184.0,27.1,LL17 0LU,53.258178,-3.449894
+W91024,Chirk Surgery,Wrexham,Betsi Cadwaladr Uni,9731.0,7.0,1390.0,23.3,LL14 5DH,52.93278,-3.05516
+W91025,Alyn Family Doctors,Wrexham,Betsi Cadwaladr Uni,12485.0,10.0,1248.0,26.0,LL12 0TR,53.097053,-2.99832
+W91026,Dee Valley Medical Practice,Wrexham,Betsi Cadwaladr Uni,6640.0,4.0,1660.0,22.1,LL13 0ED,52.969507,-2.935636
+W91028,Park House Surgery,Denbighshire,Betsi Cadwaladr Uni,8755.0,4.0,2189.0,23.9,LL19 9LN,53.335341,-3.399796
+W91029,Bodowen Surgery,Flintshire,Betsi Cadwaladr Uni,7924.0,7.0,1132.0,22.9,CH8 7GA,53.27045,-3.217596
+W91030,St George'S Surgery,Wrexham,Betsi Cadwaladr Uni,6471.0,4.0,1618.0,17.8,LL13 8DB,53.045458,-2.989206
+W91031,Rhoslan Surgery,Conwy,Betsi Cadwaladr Uni,10042.0,3.0,3347.0,22.8,LL29 7DA,53.296002,-3.733058
+W91032,Allt Goch Medical Centre,Flintshire,Betsi Cadwaladr Uni,5686.0,3.0,1895.0,16.5,CH6 5UZ,53.246461,-3.137153
+W91033,Beech House Surgery,Denbighshire,Betsi Cadwaladr Uni,9159.0,8.0,1145.0,26.6,LL16 3AU,53.185877,-3.414453
+W91034,The Clinic,Denbighshire,Betsi Cadwaladr Uni,2891.0,3.0,964.0,25.8,LL15 1BG,53.115701,-3.309319
+W91036,Shotton Lane Surgery,Flintshire,Betsi Cadwaladr Uni,8636.0,6.0,1439.0,20.7,CH5 1QT,53.209244,-3.036772
+W91037,Pennant Surgery,Flintshire,Betsi Cadwaladr Uni,2581.0,2.0,1290.0,16.2,CH8 7TR,53.273121,-3.220116
+W91038,Gwrych Medical Centre,Conwy,Betsi Cadwaladr Uni,16011.0,13.0,1232.0,30.1,LL22 8LJ,53.287976,-3.597158
+W91039,Deeside Medical Centre,Flintshire,Betsi Cadwaladr Uni,5327.0,3.0,1776.0,20.4,CH5 1QA,53.211312,-3.03775
+W91040,The Quay Surgery,Flintshire,Betsi Cadwaladr Uni,8177.0,5.0,1635.0,18.4,CH5 4PJ,53.213893,-3.050945
+W91042,Beechley Medical Centre,Wrexham,Betsi Cadwaladr Uni,3952.0,2.0,1976.0,14.2,LL13 7BS,53.038664,-2.985709
+W91043,Ruabon Medical Centre,Wrexham,Betsi Cadwaladr Uni,8546.0,4.0,2136.0,20.9,LL14 6NH,52.987561,-3.039171
+W91044,Leeswood Surgery,Flintshire,Betsi Cadwaladr Uni,2298.0,2.0,1149.0,22.1,CH7 4RQ,53.129614,-3.089332
+W91046,Eyton Place Surgery,Flintshire,Betsi Cadwaladr Uni,4208.0,3.0,1403.0,20.0,CH6 5ER,53.250121,-3.136006
+W91047,Corwen Family Practice,Denbighshire,Betsi Cadwaladr Uni,4049.0,5.0,810.0,24.5,LL21 0DN,52.98133,-3.37325
+W91048,Rysseldene Surgery,Conwy,Betsi Cadwaladr Uni,8130.0,4.0,2032.0,26.6,LL29 7LS,53.299649,-3.740649
+W91051,Queensferry Medical Practice,Flintshire,Betsi Cadwaladr Uni,8182.0,3.0,2727.0,13.5,CH5 1SY,53.2068,-3.024136
+W91053,Madryn House Surgery,Denbighshire,Betsi Cadwaladr Uni,6760.0,6.0,1127.0,19.8,LL18 4RS,53.316614,-3.474602
+W91055,The Laurels Surgery,Flintshire,Betsi Cadwaladr Uni,6348.0,2.0,3174.0,20.5,CH6 5ER,53.250121,-3.136006
+W91056,Coedpoeth Health Centre,Wrexham,Betsi Cadwaladr Uni,2326.0,2.0,1163.0,19.0,LL11 3NS,53.052675,-3.066294
+W91057,Middle Lane Surgery,Denbighshire,Betsi Cadwaladr Uni,3501.0,3.0,1167.0,22.9,LL16 3UW,53.185865,-3.416907
+W91058,Hillcrest Medical Centre,Wrexham,Betsi Cadwaladr Uni,16818.0,4.0,4204.0,17.0,LL13 8RG,53.049536,-2.984242
+W91059,Beech Avenue Practice,Wrexham,Betsi Cadwaladr Uni,6090.0,7.0,870.0,16.4,LL14 1AA,53.010476,-3.057383
+W91060,St Marks Dee View Surgery,Flintshire,Betsi Cadwaladr Uni,6201.0,2.0,3100.0,17.8,CH5 4PJ,53.213893,-3.050945
+W91604,The Surgery,Wrexham,Betsi Cadwaladr Uni,1944.0,2.0,972.0,30.4,SY13 3DL,52.944705,-2.832995
+W91610,Caergwrle Medical Practice,Flintshire,Betsi Cadwaladr Uni,2027.0,2.0,1014.0,21.9,LL12 9LG,53.110658,-3.040868
+W91614,Crane Medical Centre,Wrexham,Betsi Cadwaladr Uni,2234.0,2.0,1117.0,17.4,LL14 3AB,52.972627,-3.07476
+W91615,Lakeside Medical Centre,Denbighshire,Betsi Cadwaladr Uni,1979.0,2.0,990.0,22.4,LL18 1LR,53.314616,-3.500728
+W91622,Kings House Surgery,Denbighshire,Betsi Cadwaladr Uni,7258.0,2.0,3629.0,15.9,LL18 1LT,53.317534,-3.493144
+W91629,Caia Park Surgery,Wrexham,Betsi Cadwaladr Uni,3935.0,3.0,1312.0,7.5,LL13 8TH,53.045703,-2.97149
+W91636,Panton Surgery,Flintshire,Betsi Cadwaladr Uni,3304.0,2.0,1652.0,17.2,CH8 7TZ,53.269523,-3.217704
+W92002,Saint Thomas Surgery,Pembrokeshire,Hywel Dda,12709.0,9.0,1412.0,21.4,SA61 1QX,51.79822,-4.970506
+W92003,Meddygfa Minafon,Carmarthenshire,Hywel Dda,8361.0,4.0,2090.0,25.5,SA17 4UL,51.736139,-4.312336
+W92005,New Quay Surgery,Ceredigion,Hywel Dda,5343.0,3.0,1781.0,31.1,SA45 9PB,52.213919,-4.362603
+W92006,Borth Surgery,Ceredigion,Hywel Dda,2630.0,3.0,877.0,29.7,SY24 5JE,52.486107,-4.05112
+W92007,Coach & Horses Surgery,Carmarthenshire,Hywel Dda,7138.0,8.0,892.0,27.4,SA33 4AA,51.819872,-4.495747
+W92008,Barlow House Surgery,Pembrokeshire,Hywel Dda,8993.0,9.0,999.0,22.4,SA73 2JW,51.713959,-5.034392
+W92009,Meddygfa Teilo,Carmarthenshire,Hywel Dda,9512.0,7.0,1359.0,27.4,SA19 6HN,51.883449,-3.990371
+W92013,Meddygfa'R Sarn,Carmarthenshire,Hywel Dda,4197.0,2.0,2098.0,20.9,SA15 5TR,51.75324,-4.217811
+W92014,Church Surgery,Ceredigion,Hywel Dda,9804.0,8.0,1226.0,18.5,SY23 2DX,52.416488,-4.082828
+W92015,Fishguard Health Centre,Pembrokeshire,Hywel Dda,9428.0,8.0,1178.0,27.9,SA65 9BT,51.9948,-4.97934
+W92016,Furnace House Surgery,Carmarthenshire,Hywel Dda,14723.0,11.0,1338.0,24.3,SA31 1EX,51.859614,-4.304822
+W92018,Meddygfa Emlyn,Ceredigion,Hywel Dda,9521.0,8.0,1190.0,27.8,SA38 9NS,52.041451,-4.468788
+W92019,Llynyfran Surgery,Ceredigion,Hywel Dda,10296.0,9.0,1144.0,29.5,SA44 4JX,52.047091,-4.316412
+W92021,Fairfield Surgery,Carmarthenshire,Hywel Dda,7917.0,6.0,1320.0,19.6,SA15 3AE,51.681298,-4.166743
+W92022,Tanyfron Primary Care,Ceredigion,Hywel Dda,7233.0,3.0,2411.0,31.5,SA46 0DY,52.236733,-4.258784
+W92023,Meddygfa Taf,Carmarthenshire,Hywel Dda,7451.0,7.0,1064.0,25.2,SA34 0AJ,51.819478,-4.614008
+W92024,Meddygfa Padarn Surgery,Ceredigion,Hywel Dda,11041.0,8.0,1380.0,9.7,SY23 3DU,52.417804,-4.06886
+W92025,Ystwyth Medical Group,Ceredigion,Hywel Dda,7718.0,8.0,965.0,23.8,SY23 3TL,52.406144,-4.068741
+W92027,Tenby Surgery,Pembrokeshire,Hywel Dda,7295.0,3.0,2432.0,26.0,SA70 8AB,51.675316,-4.703643
+W92031,Meddygfa Tywyn Bach,Carmarthenshire,Hywel Dda,7213.0,3.0,2404.0,28.0,SA16 0BN,51.684895,-4.248106
+W92033,Saundersfoot Medical Centre,Pembrokeshire,Hywel Dda,9797.0,7.0,1400.0,32.2,SA69 9JW,51.711767,-4.704079
+W92035,Meddygfa'R Tymbl,Carmarthenshire,Hywel Dda,7413.0,6.0,1236.0,24.7,SA14 6DP,51.783643,-4.11146
+W92036,Brynteg Surgery,Carmarthenshire,Hywel Dda,10524.0,8.0,1316.0,25.3,SA18 2DA,51.79765,-3.990012
+W92037,Avenue Villa Surgery,Carmarthenshire,Hywel Dda,9567.0,9.0,1063.0,18.7,SA15 2TJ,51.679575,-4.166559
+W92038,Narberth Surgery,Pembrokeshire,Hywel Dda,8924.0,8.0,1116.0,28.6,SA67 7AA,51.80052,-4.743824
+W92039,Bro Pedr Medical Group,Ceredigion,Hywel Dda,11902.0,6.0,1984.0,25.3,SA48 7AA,52.111906,-4.077205
+W92040,Margaret Street Practice,Carmarthenshire,Hywel Dda,9396.0,6.0,1566.0,22.6,SA18 2PJ,51.794811,-3.988799
+W92041,The Robert Street Surgery,Pembrokeshire,Hywel Dda,8097.0,7.0,1157.0,22.1,SA73 2JW,51.713959,-5.034392
+W92042,Winch Lane Surgery,Pembrokeshire,Hywel Dda,14648.0,12.0,1221.0,22.7,SA61 1RN,51.797936,-4.96821
+W92044,Cardigan Health Centre,Ceredigion,Hywel Dda,10045.0,6.0,1674.0,29.3,SA43 1JX,52.088702,-4.662755
+W92046,Coalbrook Surgery,Carmarthenshire,Hywel Dda,4461.0,5.0,892.0,24.9,SA15 5HU,51.778223,-4.168601
+W92048,Llangennech Surgery,Carmarthenshire,Hywel Dda,4497.0,2.0,2248.0,21.3,SA14 8TU,51.697731,-4.084086
+W92050,St Peter'S Surgery,Carmarthenshire,Hywel Dda,6855.0,6.0,1142.0,21.3,SA31 1AH,51.860007,-4.303579
+W92051,Meddygfa Penygroes,Carmarthenshire,Hywel Dda,8777.0,5.0,1755.0,22.1,SA14 7RP,51.803379,-4.053273
+W92052,Ty Elli Group Practice,Carmarthenshire,Hywel Dda,14300.0,9.0,1589.0,20.8,SA15 3BD,51.683177,-4.163838
+W92053,Tregaron Surgery,Ceredigion,Hywel Dda,3604.0,6.0,601.0,28.4,SY25 6HA,52.219617,-3.934698
+W92055,Llanfair Surgery,Carmarthenshire,Hywel Dda,5459.0,8.0,682.0,28.9,SA20 0HY,51.998418,-3.796033
+W92056,Llanilar Health Centre,Ceredigion,Hywel Dda,3414.0,5.0,683.0,27.4,SY23 4PA,52.356741,-4.021026
+W92058,St. Davids Surgery,Pembrokeshire,Hywel Dda,2477.0,3.0,826.0,29.9,SA62 6SS,51.882115,-5.263606
+W92059,Solva Surgery,Pembrokeshire,Hywel Dda,2518.0,2.0,1259.0,29.7,SA62 6TW,51.873913,-5.199148
+W92063,Meddygfa Tywi,Carmarthenshire,Hywel Dda,3976.0,5.0,795.0,26.4,SA32 7LG,51.869528,-4.189797
+W92064,Newport Surgery,Pembrokeshire,Hywel Dda,7717.0,6.0,1286.0,28.1,SA42 0TJ,52.01765,-4.832615
+W92440,Neyland Health Centre,Pembrokeshire,Hywel Dda,5974.0,4.0,1494.0,24.3,SA73 1SH,51.706876,-4.948071
+W92616,Morfa Lane Surgery,Carmarthenshire,Hywel Dda,3768.0,4.0,942.0,20.7,SA31 3AX,51.85518,-4.313585
+W93001,St. Luke'S Surgery,Caerphilly,Aneurin Bevan,7579.0,3.0,2526.0,18.2,NP11 5GX,51.648052,-3.132301
+W93004,Tudor Gate Surgery,Monmouthshire,Aneurin Bevan,8733.0,7.0,1248.0,28.3,NP7 5DL,51.821764,-3.023202
+W93007,Cwm Calon,Blaenau Gwent,Aneurin Bevan,4819.0,4.0,1205.0,20.7,NP13 1BQ,51.732496,-3.134772
+W93009,Aberbeeg Medical Practice,Blaenau Gwent,Aneurin Bevan,4642.0,2.0,2321.0,18.3,NP13 2AB,51.710454,-3.145292
+W93011,Blackwood Medical Group,Caerphilly,Aneurin Bevan,13980.0,7.0,1997.0,19.9,NP12 2YU,51.656042,-3.189153
+W93012,Pontllanfraith Health Centre,Caerphilly,Aneurin Bevan,7970.0,5.0,1594.0,21.0,NP12 2YU,51.656042,-3.189153
+W93014,Sunnybank Health Centre,Caerphilly,Aneurin Bevan,5831.0,2.0,2916.0,21.7,NP12 3NA,51.669643,-3.207962
+W93015,Blaenavon Medical Practice,Torfaen,Aneurin Bevan,6493.0,7.0,928.0,18.5,NP4 9AW,51.773346,-3.078342
+W93018,Isca Medical Centre,Newport,Aneurin Bevan,9494.0,5.0,1899.0,23.1,NP18 1AZ,51.610728,-2.956422
+W93019,Wye Valley Practice,Monmouthshire,Aneurin Bevan,5036.0,4.0,1259.0,25.8,GL15 6TN,51.737353,-2.634132
+W93020,Vauxhall Surgery,Monmouthshire,Aneurin Bevan,8846.0,3.0,2949.0,22.9,NP16 5PZ,51.639074,-2.681172
+W93021,Mount Pleasant Practice,Monmouthshire,Aneurin Bevan,8305.0,5.0,1661.0,21.1,NP16 5XR,51.639296,-2.68619
+W93022,Town Gate Practice,Monmouthshire,Aneurin Bevan,8933.0,8.0,1117.0,22.5,NP16 5XP,51.639296,-2.68619
+W93023,Gray Hill Surgery,Monmouthshire,Aneurin Bevan,19612.0,11.0,1783.0,22.1,NP26 5AB,51.588917,-2.753416
+W93024,Oak Street Surgery,Torfaen,Aneurin Bevan,8102.0,6.0,1350.0,22.5,NP44 3LT,51.647145,-3.025582
+W93025,Llanyravon Surgery,Torfaen,Aneurin Bevan,4605.0,2.0,2302.0,22.4,NP44 8HW,51.648324,-3.006862
+W93026,New Chapel Street Surgery,Torfaen,Aneurin Bevan,4889.0,4.0,1222.0,20.0,NP44 1DU,51.660106,-3.02521
+W93027,Cwmbran Village Surgery,Torfaen,Aneurin Bevan,10010.0,12.0,834.0,19.5,NP44 3JS,51.647629,-3.022702
+W93028,Clark Avenue Surgery,Torfaen,Aneurin Bevan,9507.0,7.0,1358.0,17.9,NP44 1RY,51.664228,-3.026777
+W93029,Nant Dowlais Health Centre,Torfaen,Aneurin Bevan,9926.0,6.0,1654.0,17.0,NP44 4TA,51.644667,-3.047581
+W93031,Panteg Health Centre,Torfaen,Aneurin Bevan,6846.0,4.0,1712.0,18.9,NP4 5DJ,51.684248,-3.02519
+W93032,Glan Rhyd Surgery,Blaenau Gwent,Aneurin Bevan,8561.0,9.0,951.0,20.5,NP23 5NT,51.795406,-3.213566
+W93033,Old Station Surgery,Monmouthshire,Aneurin Bevan,10308.0,9.0,1145.0,25.3,NP7 5UH,51.824865,-3.023258
+W93035,Glyn Ebwy Surgery,Blaenau Gwent,Aneurin Bevan,7154.0,4.0,1788.0,18.2,NP23 6JG,51.780095,-3.208155
+W93036,Castle Gate Medical Practice,Monmouthshire,Aneurin Bevan,14259.0,10.0,1426.0,27.5,NP25 3EQ,51.809949,-2.718628
+W93037,The Surgery James House,Monmouthshire,Aneurin Bevan,6622.0,5.0,1324.0,29.4,NP15 1AB,51.7028,-2.90333
+W93039,St. Paul'S Clinic,Newport,Aneurin Bevan,5063.0,2.0,2532.0,10.3,NP20 4EJ,51.583352,-2.99382
+W93040,Park Surgery,Newport,Aneurin Bevan,6742.0,4.0,1686.0,14.6,NP19 8XR,51.588286,-2.964019
+W93043,Richmond Clinic,Newport,Aneurin Bevan,6222.0,6.0,1037.0,19.9,NP19 7FY,51.597016,-2.981471
+W93044,The Rugby Surgery,Newport,Aneurin Bevan,9961.0,4.0,2490.0,11.6,NP19 0DW,51.583919,-2.978894
+W93045,Westfield Medical Centre,Newport,Aneurin Bevan,7766.0,5.0,1553.0,21.7,NP20 6EY,51.610968,-3.006323
+W93046,Bryngwyn Surgery,Newport,Aneurin Bevan,6923.0,3.0,2308.0,15.7,NP20 4JS,51.586243,-3.007047
+W93047,Ringland Medical Practice,Newport,Aneurin Bevan,8432.0,8.0,1054.0,16.0,NP19 9PS,51.593785,-2.933357
+W93048,Bellevue Surgery,Newport,Aneurin Bevan,17341.0,16.0,1084.0,13.1,NP20 2WQ,51.57735,-2.996561
+W93049,St Julians Medical Centre,Newport,Aneurin Bevan,13677.0,9.0,1520.0,16.7,NP19 7DQ,51.599232,-2.982082
+W93051,Malpas Brook Health Centre,Newport,Aneurin Bevan,9579.0,5.0,1916.0,16.9,NP20 5PJ,51.599221,-3.001458
+W93053,Beechwood Primary Care,Newport,Aneurin Bevan,14016.0,9.0,1557.0,15.9,NP19 8HL,51.58837,-2.962534
+W93054,St David'S Clinic,Newport,Aneurin Bevan,15176.0,10.0,1518.0,20.0,NP20 2LB,51.577012,-2.996077
+W93055,Trosnant Lodge,Torfaen,Aneurin Bevan,7253.0,6.0,1209.0,22.8,NP4 8AT,51.69987,-3.037047
+W93056,Churchwood Surgery,Torfaen,Aneurin Bevan,7038.0,6.0,1173.0,21.2,NP4 6DH,51.705304,-3.042757
+W93057,Abersychan Group Practice,Torfaen,Aneurin Bevan,10566.0,10.0,1057.0,18.7,NP4 7BH,51.723096,-3.058108
+W93058,The Mount Surgery,Torfaen,Aneurin Bevan,11538.0,8.0,1442.0,23.0,NP4 6DH,51.705304,-3.042757
+W93059,Wellspring Medical Centre,Caerphilly,Aneurin Bevan,8900.0,8.0,1112.0,16.3,NP11 6BJ,51.606618,-3.095442
+W93061,The Rogerstone Practice,Newport,Aneurin Bevan,12709.0,8.0,1589.0,19.5,NP10 9DU,51.582204,-3.041264
+W93064,Risca Surgery,Caerphilly,Aneurin Bevan,13339.0,15.0,889.0,21.3,NP11 6YS,51.615228,-3.107378
+W93065,Glan Yr Afon Surgery,Blaenau Gwent,Aneurin Bevan,6659.0,5.0,1332.0,19.9,NP22 4LB,51.770642,-3.242136
+W93067,North Celynen Practice,Caerphilly,Aneurin Bevan,9441.0,12.0,787.0,20.0,NP11 4PQ,51.677417,-3.139873
+W93068,Brynmawr Medical Practice,Blaenau Gwent,Aneurin Bevan,10487.0,4.0,2622.0,19.6,NP23 4BR,51.795855,-3.171917
+W93072,Dixton Road Surgery,Monmouthshire,Aneurin Bevan,4761.0,4.0,1190.0,21.9,NP25 3PL,51.815001,-2.711324
+W93075,Abertillery Group Practice,Blaenau Gwent,Aneurin Bevan,6543.0,5.0,1309.0,20.0,NP13 1BQ,51.732496,-3.134772
+W93115,Blaina Medical Practice,Blaenau Gwent,Aneurin Bevan,6392.0,6.0,1065.0,19.6,NP13 3AT,51.766713,-3.161106
+W93116,St. Brides Medical Centre,Newport,Aneurin Bevan,6611.0,7.0,944.0,13.0,NP10 8UX,51.556795,-3.019567
+W93125,Underwood Health Centre,Newport,Aneurin Bevan,4864.0,4.0,1216.0,16.9,NP18 2JB,51.597496,-2.888432
+W93126,Hereford Road Surgery,Monmouthshire,Aneurin Bevan,4470.0,5.0,894.0,22.6,NP7 5PR,51.823773,-3.014454
+W93614,Pengam Health Centre,Caerphilly,Aneurin Bevan,4012.0,4.0,1003.0,20.9,NP12 3WA,51.666187,-3.225641
+W93619,Cwm Health Centre,Blaenau Gwent,Aneurin Bevan,3581.0,3.0,1194.0,19.4,NP23 7RW,51.741487,-3.184111
+W93623,Pen-Y-Cae Surgery,Blaenau Gwent,Aneurin Bevan,6903.0,7.0,986.0,18.9,NP23 6EY,51.783768,-3.208644
+W93640,Lliswerry Medical Centre,Newport,Aneurin Bevan,5156.0,3.0,1719.0,15.6,NP19 4TD,51.578156,-2.951423
+W93643,Wye Dean Practice,Monmouthshire,Aneurin Bevan,1931.0,2.0,966.0,27.0,NP16 6SE,51.699602,-2.683193
+W94001,Mostyn House Medical Practice,Conwy,Betsi Cadwaladr Uni,9048.0,7.0,1293.0,25.8,LL30 1YL,53.322218,-3.82284
+W94002,Canolfan Iechyd Amlwch,Isle of Anglesey,Betsi Cadwaladr Uni,10137.0,8.0,1267.0,27.7,LL68 9AB,53.411288,-4.346543
+W94003,Plas Menai Surgery,Conwy,Betsi Cadwaladr Uni,7546.0,9.0,838.0,23.5,LL33 0PE,53.256301,-3.976385
+W94004,Canolfan Goffa Ffestiniog,Gwynedd,Betsi Cadwaladr Uni,4773.0,7.0,682.0,21.0,LL41 3DW,52.992143,-3.935915
+W94005,Meddygfa,Conwy,Betsi Cadwaladr Uni,2681.0,3.0,894.0,22.9,LL24 0BP,53.091729,-3.81928
+W94006,Parc Glas,Isle of Anglesey,Betsi Cadwaladr Uni,4849.0,4.0,1212.0,25.2,LL62 5NL,53.207116,-4.402817
+W94007,Tywyn Health Centre,Gwynedd,Betsi Cadwaladr Uni,5477.0,4.0,1369.0,34.1,LL36 9HL,52.582641,-4.080866
+W94008,Minfor Surgery,Gwynedd,Betsi Cadwaladr Uni,4344.0,4.0,1086.0,31.0,LL42 1PL,52.725605,-4.060092
+W94009,Beaumaris Health Centre,Isle of Anglesey,Betsi Cadwaladr Uni,4607.0,7.0,658.0,33.5,LL58 8AL,53.264186,-4.091744
+W94010,Bodnant Surgery,Gwynedd,Betsi Cadwaladr Uni,11221.0,11.0,1020.0,11.2,LL57 2HH,53.227389,-4.139272
+W94011,Treflan,Gwynedd,Betsi Cadwaladr Uni,7380.0,5.0,1476.0,23.8,LL53 5NF,52.886794,-4.420884
+W94015,The Health Centre,Isle of Anglesey,Betsi Cadwaladr Uni,8242.0,9.0,916.0,28.2,LL61 5YZ,53.221671,-4.20773
+W94016,Llys Meddyg Surgery,Conwy,Betsi Cadwaladr Uni,3541.0,3.0,1180.0,26.2,LL32 8AY,53.281222,-3.827606
+W94017,The Surgery,Gwynedd,Betsi Cadwaladr Uni,5888.0,7.0,841.0,19.8,LL55 4SU,53.118557,-4.125224
+W94018,Penrhyn Bay Surgery,Conwy,Betsi Cadwaladr Uni,6072.0,2.0,3036.0,34.0,LL30 3EU,53.31544,-3.77756
+W94019,Craig Y Don Medical Practice,Conwy,Betsi Cadwaladr Uni,11879.0,10.0,1188.0,28.4,LL30 1TA,53.319817,-3.812844
+W94020,Meddyg Care Lonfa,Conwy,Betsi Cadwaladr Uni,2232.0,2.0,1116.0,23.5,LL31 9NS,53.285714,-3.805355
+W94021,Hwb Iechyd Eifionydd,Gwynedd,Betsi Cadwaladr Uni,7553.0,9.0,839.0,31.0,LL52 0RR,52.918448,-4.240585
+W94023,Meddygfa Gerafon,Isle of Anglesey,Betsi Cadwaladr Uni,7051.0,8.0,881.0,32.4,LL74 8TF,53.319512,-4.226383
+W94024,Meddygfa Gwydir,Conwy,Betsi Cadwaladr Uni,5446.0,6.0,908.0,24.0,LL26 0AR,53.139134,-3.792653
+W94025,Meddygfa Rhydbach,Gwynedd,Betsi Cadwaladr Uni,4776.0,3.0,1592.0,28.9,LL53 8RE,52.847969,-4.582481
+W94026,Hwb Iechyd Cybi,Isle of Anglesey,Betsi Cadwaladr Uni,9526.0,4.0,2382.0,21.8,LL65 1RA,53.30984,-4.636664
+W94027,Felinheli &Porthaethwy Surgery,Gwynedd,Betsi Cadwaladr Uni,6502.0,5.0,1300.0,21.5,LL56 4RX,53.180231,-4.21705
+W94028,Canolfan Feddygol Yr Hen Orsaf,Gwynedd,Betsi Cadwaladr Uni,6892.0,5.0,1378.0,17.4,LL57 3NE,53.180917,-4.067949
+W94029,Coed Y Glyn Surgery,Isle of Anglesey,Betsi Cadwaladr Uni,7093.0,6.0,1182.0,22.3,LL77 7DU,53.256514,-4.310935
+W94030,Meddygfa Hafan Iechyd,Gwynedd,Betsi Cadwaladr Uni,13283.0,11.0,1208.0,20.2,LL55 1TH,53.14455,-4.275025
+W94031,Bodreinallt,Conwy,Betsi Cadwaladr Uni,6988.0,7.0,998.0,25.2,LL32 8AT,53.280777,-3.826717
+W94032,Bron Meirion,Gwynedd,Betsi Cadwaladr Uni,7556.0,7.0,1079.0,27.7,LL48 6AL,52.928809,-4.069925
+W94034,Bron Derw Medical Centre,Gwynedd,Betsi Cadwaladr Uni,9921.0,7.0,1417.0,15.2,LL57 1AH,53.229997,-4.121137
+W94035,Meddygfa,Gwynedd,Betsi Cadwaladr Uni,4649.0,5.0,930.0,21.4,LL23 7BA,52.91081,-3.595008
+W94036,The Surgery,Gwynedd,Betsi Cadwaladr Uni,4707.0,4.0,1177.0,28.6,LL40 1LY,52.741431,-3.88597
+W94037,Ty Doctor Isfryn,Gwynedd,Betsi Cadwaladr Uni,5037.0,3.0,1679.0,23.6,LL53 6EG,52.934707,-4.527983
+W94038,Meddygfa Victoria Surgery,Isle of Anglesey,Betsi Cadwaladr Uni,10609.0,9.0,1179.0,21.7,LL65 1UD,53.309552,-4.633014
+W94039,Liverpool House,Gwynedd,Betsi Cadwaladr Uni,5794.0,6.0,966.0,20.7,LL55 4YY,53.111272,-4.206865
+W94043,The Surgery,Isle of Anglesey,Betsi Cadwaladr Uni,2297.0,3.0,766.0,22.9,LL65 4RS,53.255632,-4.410829
+W94046,Meddygfa Gyffin,Conwy,Betsi Cadwaladr Uni,3791.0,0.0,,22.0,LL32 8LT,53.277163,-3.832037
+W94609,Corwen House,Gwynedd,Betsi Cadwaladr Uni,7118.0,3.0,2373.0,23.9,LL54 6NN,53.052973,-4.286432
+W94622,West Shore Surgery,Conwy,Betsi Cadwaladr Uni,2292.0,2.0,1146.0,26.6,LL30 2BL,53.318167,-3.840759
+W94633,Meddygfa Star Surgery,Isle of Anglesey,Betsi Cadwaladr Uni,1347.0,4.0,337.0,22.8,LL60 6AH,53.223752,-4.244616
+W95001,St John'S Medical Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,15686.0,8.0,1961.0,21.9,CF44 7DD,51.714131,-3.447755
+W95004,Pont Newydd Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,13397.0,11.0,1218.0,18.5,CF39 0LD,51.614856,-3.41104
+W95005,Practice 3,Merthyr Tydfil,Cwm Taf Morgannwg UHB,3471.0,3.0,1157.0,13.5,CF48 1BZ,51.746377,-3.389584
+W95008,Ty Bryn Surgery,Caerphilly,Aneurin Bevan,10592.0,13.0,815.0,21.1,CF83 8GL,51.593635,-3.190324
+W95009,Llynfi Surgery,Bridgend,Cwm Taf Morgannwg UHB,8549.0,7.0,1221.0,22.6,CF34 9DT,51.610076,-3.661527
+W95010,Oak Tree Surgery,Bridgend,Cwm Taf Morgannwg UHB,18182.0,12.0,1515.0,18.7,CF31 2PQ,51.50689,-3.55791
+W95011,Parc Canol Group Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,17135.0,8.0,2142.0,20.2,CF38 1RJ,51.567007,-3.317694
+W95012,Woodlands Surgery,Bridgend,Cwm Taf Morgannwg UHB,6716.0,5.0,1343.0,18.5,CF34 0SR,51.633632,-3.65798
+W95013,The Lawn Medical Practice,Caerphilly,Aneurin Bevan,5662.0,4.0,1416.0,21.2,NP22 5PW,51.758008,-3.283171
+W95014,Eglwysbach Medical Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,14972.0,14.0,1069.0,21.9,CF37 2AA,51.60751,-3.338116
+W95016,Cwmaman Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,5322.0,2.0,2661.0,20.3,CF44 6HY,51.685551,-3.446597
+W95017,The New Surgery,Bridgend,Cwm Taf Morgannwg UHB,8212.0,7.0,1173.0,19.7,CF35 6YP,51.525608,-3.503913
+W95018,The Medical Centre,Bridgend,Cwm Taf Morgannwg UHB,11299.0,7.0,1614.0,19.5,CF35 5PF,51.522213,-3.498626
+W95019,Tylorstown Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,5961.0,2.0,2980.0,19.5,CF43 3HB,51.641631,-3.432899
+W95020,Hirwaun Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6072.0,4.0,1518.0,20.9,CF44 9SL,51.739932,-3.512452
+W95023,Practice 1,Merthyr Tydfil,Cwm Taf Morgannwg UHB,8818.0,5.0,1764.0,19.9,CF48 1BZ,51.746377,-3.389584
+W95024,Ashgrove Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,15288.0,10.0,1529.0,15.8,CF37 2DR,51.60492,-3.340466
+W95025,Old School Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,12142.0,10.0,1214.0,19.7,CF72 9AA,51.524444,-3.391249
+W95026,Troed Y Fan Medical Practice,Merthyr Tydfil,Cwm Taf Morgannwg UHB,4831.0,5.0,966.0,19.4,CF48 4QU,51.694085,-3.344461
+W95027,De Winton Field Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,9323.0,10.0,932.0,20.3,CF40 2LE,51.625164,-3.455106
+W95029,Meddygfa Glan Cynon Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,10486.0,9.0,1165.0,19.3,CF45 3HD,51.681159,-3.377433
+W95030,St David'S Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,5021.0,5.0,1004.0,20.8,CF41 7BD,51.644402,-3.488414
+W95031,Cwm Garw Practice,Bridgend,Cwm Taf Morgannwg UHB,7420.0,5.0,1484.0,17.4,CF32 8NN,51.61545,-3.585947
+W95032,Treharris Primary Care Centre,Merthyr Tydfil,Cwm Taf Morgannwg UHB,8368.0,6.0,1395.0,19.9,CF46 5HE,51.665794,-3.303253
+W95034,The Surgery,Bridgend,Cwm Taf Morgannwg UHB,10381.0,7.0,1483.0,20.5,CF33 6DE,51.531276,-3.679272
+W95035,Riversdale House,Bridgend,Cwm Taf Morgannwg UHB,18779.0,13.0,1445.0,19.7,CF31 3NL,51.503674,-3.579198
+W95036,Talbot Green Group Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,12149.0,8.0,1519.0,19.6,CF72 8AJ,51.536247,-3.383218
+W95037,Tynycoed Surgery,Bridgend,Cwm Taf Morgannwg UHB,10886.0,12.0,907.0,18.1,CF32 9SW,51.541523,-3.583176
+W95038,Penrhiwceiber Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,4191.0,2.0,2096.0,16.0,CF45 3SQ,51.669199,-3.361294
+W95041,Porthcawl Medical Centre,Bridgend,Cwm Taf Morgannwg UHB,15558.0,13.0,1197.0,31.1,CF36 5DJ,51.485312,-3.686413
+W95042,Abercynon Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6537.0,5.0,1307.0,16.7,CF45 4YB,51.645814,-3.32725
+W95043,Nelson Surgery,Caerphilly,Aneurin Bevan,5335.0,2.0,2668.0,24.3,CF46 6HL,51.650081,-3.291324
+W95044,Park Lane Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,8964.0,4.0,2241.0,18.2,CF39 8AG,51.578196,-3.433372
+W95046,Tonyfelin Medical Centre,Caerphilly,Aneurin Bevan,12928.0,9.0,1436.0,23.7,CF83 1XP,51.578106,-3.215853
+W95049,Nantgarw Road Medical Centre,Caerphilly,Aneurin Bevan,9889.0,8.0,1236.0,15.4,CF83 2AX,51.570564,-3.245636
+W95050,Meddygfa Gelligaer Surgery,Caerphilly,Aneurin Bevan,8262.0,6.0,1377.0,16.6,CF82 8FQ,51.663595,-3.249834
+W95051,The Maerdy Ferndale Mgp,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,7556.0,2.0,3778.0,20.3,CF43 4XX,51.662176,-3.448426
+W95054,Forest View Health,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,10315.0,9.0,1146.0,20.1,CF42 6DL,51.664085,-3.517299
+W95057,Penygraig Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,4563.0,4.0,1141.0,21.9,CF40 1QN,51.611838,-3.446317
+W95058,Taff Vale Practice,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,15968.0,15.0,1065.0,16.6,CF37 5RW,51.586859,-3.313044
+W95059,Court House Medical Centre,Caerphilly,Aneurin Bevan,10550.0,8.0,1319.0,18.3,CF83 3GH,51.584385,-3.218157
+W95060,Taffs Well Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6878.0,5.0,1376.0,17.9,CF15 7YG,51.543848,-3.267488
+W95062,Saint Andrews Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6886.0,4.0,1722.0,19.4,CF40 2QZ,51.624885,-3.457264
+W95063,Heathbridge House,Bridgend,Cwm Taf Morgannwg UHB,8646.0,7.0,1235.0,17.9,CF33 6BY,51.530868,-3.683885
+W95064,Bron-Y-Garn Surgery,Bridgend,Cwm Taf Morgannwg UHB,6601.0,6.0,1100.0,21.1,CF34 9PW,51.611094,-3.669638
+W95065,Oakfield Surgery,Caerphilly,Aneurin Bevan,13500.0,11.0,1227.0,19.6,CF82 7WX,51.641705,-3.234837
+W95067,Ogmore Vale Surgery,Bridgend,Cwm Taf Morgannwg UHB,4264.0,4.0,1066.0,19.5,CF32 7BL,51.603754,-3.54206
+W95068,Bryntirion Surgery,Caerphilly,Aneurin Bevan,11169.0,2.0,5584.0,18.5,CF81 8SA,51.688054,-3.233451
+W95070,Bridgend Group Practice,Bridgend,Cwm Taf Morgannwg UHB,16116.0,11.0,1465.0,17.5,CF31 3NW,51.502522,-3.578611
+W95071,New Tynewydd Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6228.0,0.0,,20.7,CF42 5LW,51.677269,-3.541315
+W95072,Pontcae Medical Practice,Merthyr Tydfil,Cwm Taf Morgannwg UHB,12336.0,11.0,1121.0,17.4,CF48 1YE,51.746307,-3.384077
+W95073,Village Surgery,Caerphilly,Aneurin Bevan,3172.0,3.0,1057.0,17.3,CF83 3LR,51.605879,-3.231584
+W95076,Llwynypia Surgery,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,3809.0,2.0,1904.0,18.6,CF40 2SX,51.639096,-3.451158
+W95078,South Street Surgery,Caerphilly,Aneurin Bevan,2817.0,3.0,939.0,16.6,CF81 8ST,51.690021,-3.231986
+W95079,New Street Surgery,Bridgend,Cwm Taf Morgannwg UHB,4517.0,3.0,1506.0,16.4,CF32 9BL,51.542631,-3.59762
+W95081,Meddygfa Cwm Rhymni Practice,Caerphilly,Aneurin Bevan,12897.0,8.0,1612.0,18.4,NP22 5PW,51.758008,-3.283171
+W95086,Morlais Medical Practice,Merthyr Tydfil,Cwm Taf Morgannwg UHB,20235.0,16.0,1265.0,18.5,CF48 3AL,51.762214,-3.357756
+W95087,Abercwmboi Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,4307.0,2.0,2154.0,21.9,CF44 6BL,51.689657,-3.41069
+W95295,Cwm Gwyrdd Medical Centre,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,6139.0,9.0,682.0,17.5,CF39 8SX,51.59205,-3.474389
+W95633,74 Monk Street,Rhondda Cynon Taf,Cwm Taf Morgannwg UHB,9494.0,6.0,1582.0,17.6,CF44 7PA,51.71162,-3.447168
+W95645,Nantymoel Surgery,Bridgend,Cwm Taf Morgannwg UHB,3125.0,3.0,1042.0,19.8,CF32 7NA,51.619452,-3.536698
+W95647,Practice 2,Merthyr Tydfil,Cwm Taf Morgannwg UHB,2854.0,2.0,1427.0,13.3,CF48 1BZ,51.746377,-3.389584
+W96001,Montgomery Medical Practice,Powys,Powys Teaching,7741.0,4.0,1935.0,27.7,SY15 6PF,52.559361,-3.148241
+W96002,Pengorof Surgery,Powys,Powys Teaching,12266.0,12.0,1022.0,23.2,SA9 1DS,51.775799,-3.765407
+W96003,Ty Henry Vaughan,Powys,Powys Teaching,15505.0,13.0,1193.0,25.7,LD3 8AH,51.947251,-3.39558
+W96004,Wylcwm Street Surgery,Powys,Powys Teaching,4822.0,5.0,964.0,28.5,LD7 1AD,52.344912,-3.048342
+W96005,The Arwystli Medical Practice,Powys,Powys Teaching,8863.0,8.0,1108.0,28.5,SY18 6EZ,52.44744,-3.540324
+W96006,Rhayader Group Practice,Powys,Powys Teaching,3283.0,3.0,1094.0,30.8,LD6  5ED,52.301033,-3.508091
+W96007,Builth Wells Medical Practice,Powys,Powys Teaching,7572.0,8.0,946.0,30.1,LD2 3DZ,52.149816,-3.410865
+W96009,Caereinion Medical Practice,Powys,Powys Teaching,5887.0,5.0,1177.0,27.1,SY21 0RT,52.649671,-3.324518
+W96010,Welshpool Medical Centre,Powys,Powys Teaching,11111.0,8.0,1389.0,23.4,SY21 7ER,52.662558,-3.140015
+W96011,Iechyd Bro Ddyfi-Dyfi Valley,Powys,Powys Teaching,6747.0,7.0,964.0,26.4,SY20 8EQ,52.590259,-3.845339
+W96012,Llanfyllin Group Practice,Powys,Powys Teaching,10764.0,9.0,1196.0,25.8,SY22 5DG,52.767099,-3.273059
+W96013,Llandrindod Wells Medical Cent,Powys,Powys Teaching,10475.0,11.0,952.0,28.4,LD1 5ES,52.238427,-3.376372
+W96015,Newtown Medical Centre,Powys,Powys Teaching,13294.0,5.0,2659.0,21.4,SY16 1EF,52.512198,-3.316578
+W96016,War Memorial Health Centre,Powys,Powys Teaching,9308.0,9.0,1034.0,32.7,NP8 1AG,51.857326,-3.133916
+W96438,Presteigne Medical Practice,Powys,Powys Teaching,3542.0,5.0,708.0,32.8,LD8 2RJ,52.272242,-3.002571
+W97001,West Quay Medical Centre,Vale of Glamorgan,Cardiff And Vale Uni,14263.0,11.0,1297.0,18.6,CF62 5QN,51.399702,-3.279255
+W97002,Roathwell Surgery,Cardiff,Cardiff And Vale Uni,6019.0,5.0,1204.0,11.8,CF24 1YT,51.487966,-3.158576
+W97003,Redlands Surgery,Vale of Glamorgan,Cardiff And Vale Uni,7792.0,9.0,866.0,20.6,CF64 3WX,51.434506,-3.186614
+W97005,Llandaff Fields Medical Pract,Cardiff,Cardiff And Vale Uni,3827.0,4.0,957.0,19.0,CF11 9SH,51.48067,-3.195588
+W97006,Brynderwen Surgery,Cardiff,Cardiff And Vale Uni,18814.0,13.0,1447.0,12.9,CF3 0EF,51.525505,-3.10184
+W97007,Cloughmore Medical Centre,Cardiff,Cardiff And Vale Uni,7424.0,7.0,1061.0,11.4,CF24 2LU,51.481787,-3.145934
+W97008,Llan Health Centre,Cardiff,Cardiff And Vale Uni,18300.0,11.0,1664.0,14.5,CF23 9PN,51.512829,-3.152103
+W97009,Cathays Surgery,Cardiff,Cardiff And Vale Uni,5881.0,5.0,1176.0,4.3,CF24 4HU,51.494915,-3.182175
+W97010,Cyncoed Medical Practice,Cardiff,Cardiff And Vale Uni,10118.0,7.0,1445.0,21.5,CF23 8SQ,51.530496,-3.150458
+W97011,Penarth Healthcare Partnership,Vale of Glamorgan,Cardiff And Vale Uni,13307.0,9.0,1479.0,24.0,CF64 3XE,51.43469,-3.182677
+W97013,Llanishen Court Surgery,Cardiff,Cardiff And Vale Uni,9287.0,7.0,1327.0,23.9,CF14 5YU,51.528582,-3.188309
+W97014,Meddygfa Albany Surgery,Cardiff,Cardiff And Vale Uni,6276.0,5.0,1255.0,8.5,CF24 3JD,51.491973,-3.171526
+W97015,North Cardiff Medical Centre,Cardiff,Cardiff And Vale Uni,15176.0,10.0,1518.0,22.4,CF14 9BB,51.537717,-3.194546
+W97016,Taff Riverside Practice,Cardiff,Cardiff And Vale Uni,3679.0,4.0,920.0,18.0,CF11 9SH,51.48067,-3.195588
+W97017,Westway Surgery,Cardiff,Cardiff And Vale Uni,7965.0,7.0,1138.0,14.9,CF5 4LJ,51.475227,-3.253533
+W97018,St Davids Court Surgery,Cardiff,Cardiff And Vale Uni,4613.0,3.0,1538.0,5.6,CF11 9DN,51.481489,-3.19548
+W97020,North Road Medical Practice,Cardiff,Cardiff And Vale Uni,9987.0,7.0,1427.0,11.2,CF14 3XQ,51.49981,-3.194245
+W97021,Birchgrove Surgery,Cardiff,Cardiff And Vale Uni,10851.0,9.0,1206.0,19.5,CF14 4QJ,51.516887,-3.201149
+W97023,Woodlands Medical Centre,Cardiff,Cardiff And Vale Uni,8576.0,8.0,1072.0,18.0,CF5 4RG,51.471777,-3.262466
+W97024,Radyr Medical Centre,Cardiff,Cardiff And Vale Uni,9245.0,7.0,1321.0,20.7,CF15 8DZ,51.512967,-3.250995
+W97025,Whitchurch Road Surgery,Cardiff,Cardiff And Vale Uni,7180.0,4.0,1795.0,10.7,CF14 3NB,51.502797,-3.19049
+W97027,Rumney Primary Care Centre,Cardiff,Cardiff And Vale Uni,15567.0,9.0,1730.0,17.7,CF3 3LG,51.506479,-3.125473
+W97028,Bishops Road Medical Centre,Cardiff,Cardiff And Vale Uni,8368.0,6.0,1395.0,21.2,CF14 1LT,51.511458,-3.220186
+W97029,Saltmead Medical Centre,Cardiff,Cardiff And Vale Uni,6160.0,4.0,1540.0,8.2,CF11 6QQ,51.473198,-3.186653
+W97031,Meddygfa Lansdowne Surgery,Cardiff,Cardiff And Vale Uni,7079.0,6.0,1180.0,13.4,CF11 8DG,51.480269,-3.217927
+W97032,Waterfront Medical Centre,Vale of Glamorgan,Cardiff And Vale Uni,12613.0,8.0,1577.0,16.3,CF63 4AR,51.40186,-3.26767
+W97033,Penylan Surgery,Cardiff,Cardiff And Vale Uni,10132.0,8.0,1266.0,16.8,CF23 5SY,51.496552,-3.164123
+W97034,Roath House Surgery,Cardiff,Cardiff And Vale Uni,13283.0,7.0,1898.0,9.8,CF23 5RH,51.497888,-3.162659
+W97036,Danescourt Surgery,Cardiff,Cardiff And Vale Uni,6093.0,0.0,,17.3,CF5 2SH,51.504232,-3.241246
+W97038,Cowbridge & Vale Medical Pract,Vale of Glamorgan,Cardiff And Vale Uni,7639.0,7.0,1091.0,24.5,CF71 7DA,51.463998,-3.453472
+W97040,Ely Bridge Surgery,Cardiff,Cardiff And Vale Uni,12509.0,12.0,1042.0,14.3,CF5 4AD,51.483637,-3.233816
+W97041,Crwys Medical Centre,Cardiff,Cardiff And Vale Uni,8288.0,5.0,1658.0,11.9,CF14 3QX,51.503529,-3.182196
+W97044,Cardiff Bay Surgery,Cardiff,Cardiff And Vale Uni,7757.0,5.0,1551.0,8.7,CF11 7DJ,51.465174,-3.180758
+W97045,Llantwit Major & Coastal Vale,Vale of Glamorgan,Cardiff And Vale Uni,10753.0,8.0,1344.0,24.9,CF61 1ST,51.409657,-3.48436
+W97046,Vale Group Practice,Vale of Glamorgan,Cardiff And Vale Uni,11938.0,7.0,1705.0,19.5,CF62 8AZ,51.407723,-3.268494
+W97047,Fairwater Health Centre,Cardiff,Cardiff And Vale Uni,9404.0,8.0,1176.0,20.0,CF5 3JT,51.490958,-3.241375
+W97048,Four Elms Medical Centre,Cardiff,Cardiff And Vale Uni,13873.0,6.0,2312.0,8.2,CF24 2HB,51.490117,-3.131666
+W97052,Western Vale Family Practice,Vale of Glamorgan,Cardiff And Vale Uni,11368.0,9.0,1263.0,22.0,CF71 7DA,51.463998,-3.453472
+W97053,St. Isan Road Surgery,Cardiff,Cardiff And Vale Uni,7548.0,7.0,1078.0,18.5,CF14 4UU,51.517294,-3.190407
+W97055,Dinas Powys Medical Centre,Vale of Glamorgan,Cardiff And Vale Uni,10021.0,8.0,1253.0,24.6,CF64 4RE,51.431965,-3.203883
+W97056,City Surgery,Cardiff,Cardiff And Vale Uni,5787.0,3.0,1929.0,3.0,CF24 3WD,51.490892,-3.170807
+W97057,Albert Road Surgery,Vale of Glamorgan,Cardiff And Vale Uni,5825.0,2.0,2912.0,18.3,CF64 1BX,51.441721,-3.171937
+W97058,Court Road Surgery,Vale of Glamorgan,Cardiff And Vale Uni,7276.0,5.0,1455.0,19.1,CF63 4YD,51.408896,-3.26404
+W97060,Clifton Surgery,Cardiff,Cardiff And Vale Uni,7773.0,6.0,1296.0,11.6,CF24 1AG,51.487912,-3.159482
+W97061,Grange Medical Practice,Cardiff,Cardiff And Vale Uni,7799.0,7.0,1114.0,12.2,CF11 6PG,51.470752,-3.189397
+W97062,Sully Surgery,Vale of Glamorgan,Cardiff And Vale Uni,3762.0,5.0,752.0,25.0,CF64 5TG,51.406863,-3.219097
+W97063,Corporation Road Surgery,Cardiff,Cardiff And Vale Uni,3310.0,3.0,1103.0,12.0,CF11 7AT,51.46939,-3.185316
+W97064,Highlight Park Medicalpractice,Vale of Glamorgan,Cardiff And Vale Uni,7476.0,6.0,1246.0,20.7,CF62 8GP,51.41593,-3.291054
+W97065,Pontprennau Medical Centre,Cardiff,Cardiff And Vale Uni,11261.0,7.0,1609.0,9.0,CF23 7SD,51.525179,-3.146173
+W97067,Kings Road Surgery,Cardiff,Cardiff And Vale Uni,5414.0,4.0,1354.0,8.6,CF11 9DG,51.485318,-3.198345
+W97068,Greenmount Surgery,Cardiff,Cardiff And Vale Uni,5732.0,13.0,441.0,10.9,CF5 5LQ,51.470637,-3.247158
+W97069,Willowbrook Surgery,Cardiff,Cardiff And Vale Uni,5051.0,2.0,2526.0,9.5,CF3 0SH,51.524678,-3.091283
+W97286,Llandaff North Med Centre,Cardiff,Cardiff And Vale Uni,6447.0,6.0,1074.0,13.9,CF14 2FD,51.5059,-3.228827
+W97291,Butetown Medical Practice,Cardiff,Cardiff And Vale Uni,9420.0,2.0,4710.0,4.6,CF10 5HW,51.470749,-3.170046
+W97296,Meddygfa Canna Surgery,Cardiff,Cardiff And Vale Uni,7663.0,7.0,1095.0,9.7,CF11 9EE,51.482582,-3.197683
+W97299,Clare Road Medical Centre,Cardiff,Cardiff And Vale Uni,4414.0,3.0,1471.0,7.9,CF11 6RW,51.471084,-3.186756
+W97611,The Practice Of Health,Vale of Glamorgan,Cardiff And Vale Uni,7672.0,6.0,1279.0,13.6,CF63 1BA,51.413568,-3.25767
+W97616,Grangetown Health Centre,Cardiff,Cardiff And Vale Uni,2936.0,2.0,1468.0,10.8,CF11 7DJ,51.465174,-3.180758
+W97619,Llandaff Surgery,Cardiff,Cardiff And Vale Uni,6957.0,5.0,1391.0,17.5,CF5 2DY,51.493727,-3.219107
+W98001,Pontardawe Health Centre,Neath Port Talbot,Swansea Bay UHB,13084.0,8.0,1636.0,20.1,SA8 4JU,51.719565,-3.847099
+W98002,Dyfed Road Health Centre,Neath Port Talbot,Swansea Bay UHB,10125.0,8.0,1266.0,22.6,SA11 3AW,51.662696,-3.79847
+W98003,Cwmfelin Medical Centre,Swansea,Swansea Bay UHB,7961.0,10.0,796.0,17.7,SA1 1HW,51.633783,-3.949087
+W98004,Brynhyfryd Medical Centre,Swansea,Swansea Bay UHB,8888.0,8.0,1111.0,16.4,SA5 9EA,51.6452,-3.945485
+W98005,Llansamlet Surgery,Swansea,Swansea Bay UHB,10491.0,7.0,1499.0,15.9,SA7 9RY,51.659757,-3.884427
+W98006,Castle Surgery,Neath Port Talbot,Swansea Bay UHB,10274.0,8.0,1284.0,24.0,SA11 3EW,51.665107,-3.801921
+W98007,Pr2 Fforestfach Medicl Centre,Swansea,Swansea Bay UHB,6323.0,8.0,790.0,16.5,SA5 5AA,51.644895,-3.972386
+W98008,Princess Street Surgery,Swansea,Swansea Bay UHB,8110.0,8.0,1014.0,20.1,SA4 4US,51.670701,-4.045574
+W98010,Skewen Medical Centre,Neath Port Talbot,Swansea Bay UHB,8875.0,6.0,1479.0,20.9,SA10 6UH,51.659813,-3.84007
+W98012,Estuary Group Practice,Swansea,Swansea Bay UHB,19485.0,16.0,1218.0,22.3,SA4 3ED,51.649183,-4.041887
+W98013,Talybont Surgery,Swansea,Swansea Bay UHB,9558.0,5.0,1912.0,19.5,SA4 8TJ,51.716532,-4.045357
+W98015,Mountain View Health Centre,Swansea,Swansea Bay UHB,5824.0,5.0,1165.0,11.0,SA1 6TD,51.631794,-3.95244
+W98016,St. Thomas Surgery,Swansea,Swansea Bay UHB,8646.0,7.0,1235.0,24.7,SA1 8LH,51.620911,-3.916001
+W98017,The Health Centre,Neath Port Talbot,Swansea Bay UHB,2766.0,4.0,692.0,22.7,SA13 3DP,51.677869,-3.628799
+W98019,Cwmafan Health Centre,Neath Port Talbot,Swansea Bay UHB,5728.0,2.0,2864.0,19.5,SA12 9PY,51.616843,-3.758192
+W98020,Nicholl St  Medical Centre,Swansea,Swansea Bay UHB,4056.0,4.0,1014.0,25.6,SA1 4HF,51.619646,-3.952395
+W98021,Sketty & Killay Medical Centre,Swansea,Swansea Bay UHB,21702.0,18.0,1206.0,24.1,SA2 9EA,51.616283,-3.985084
+W98022,Cwmtawe Medical Group,Swansea,Swansea Bay UHB,24622.0,15.0,1641.0,21.9,SA6 5LN,51.695867,-3.892468
+W98023,The Grove Medical Centre,Swansea,Swansea Bay UHB,7688.0,8.0,961.0,19.0,SA2 0GU,51.619069,-3.965921
+W98024,Brunswick Health Centre,Swansea,Swansea Bay UHB,5982.0,5.0,1196.0,24.6,SA1 4DE,51.617497,-3.955062
+W98027,Kingsway Surgery,Swansea,Swansea Bay UHB,10596.0,12.0,883.0,14.0,SA1 5LF,51.62097,-3.945763
+W98028,Pr1 Fforestfach Medical Centre,Swansea,Swansea Bay UHB,7664.0,9.0,852.0,16.3,SA5 5AA,51.644895,-3.972386
+W98030,Dulais Valley Prim Care Ctre,Neath Port Talbot,Swansea Bay UHB,6041.0,5.0,1208.0,24.1,SA10 9EY,51.753341,-3.728194
+W98031,Mount Surgery,Neath Port Talbot,Swansea Bay UHB,11153.0,7.0,1593.0,21.3,SA13 2BN,51.582124,-3.767099
+W98032,Fairfield Surgery,Neath Port Talbot,Swansea Bay UHB,8539.0,4.0,2135.0,20.6,SA12 7BJ,51.6061,-3.809478
+W98033,The Mumbles Medical Practice,Swansea,Swansea Bay UHB,7629.0,8.0,954.0,33.6,SA3 5UA,51.58089,-4.0045
+W98034,Ty'R Felin Surgery,Swansea,Swansea Bay UHB,11016.0,11.0,1001.0,21.0,SA4 4BY,51.670989,-4.03785
+W98035,Riverside Surgery,Neath Port Talbot,Swansea Bay UHB,9229.0,7.0,1318.0,21.1,SA12 7BJ,51.6061,-3.809478
+W98036,Victoria Gardens Surgery,Neath Port Talbot,Swansea Bay UHB,8248.0,6.0,1375.0,23.3,SA11 1HW,51.660929,-3.80349
+W98039,Greenhill Medical Centre,Swansea,Swansea Bay UHB,4443.0,3.0,1481.0,13.1,SA6 7NZ,51.660357,-3.943055
+W98040,Dr Wilkes & Partners,Neath Port Talbot,Swansea Bay UHB,6040.0,5.0,1208.0,23.1,SA11 2FP,51.623507,-3.827636
+W98041,Kings Surgery,Neath Port Talbot,Swansea Bay UHB,6190.0,4.0,1548.0,16.8,SA12 7BJ,51.6061,-3.809478
+W98043,Manselton Surgery,Swansea,Swansea Bay UHB,5008.0,3.0,1669.0,20.5,SA5 8QE,51.638991,-3.953862
+W98044,Strawberry Place Surgery,Swansea,Swansea Bay UHB,6955.0,5.0,1391.0,19.2,SA6 7AG,51.666103,-3.926121
+W98045,Gower Medical Practice,Swansea,Swansea Bay UHB,6368.0,7.0,910.0,31.6,SA3 1AY,51.567097,-4.218739
+W98046,Vale Of Neath Practice,Neath Port Talbot,Swansea Bay UHB,9452.0,8.0,1182.0,23.2,SA11 5AL,51.74689,-3.618533
+W98048,Tabernacle Surgery,Neath Port Talbot,Swansea Bay UHB,5099.0,5.0,1020.0,18.2,SA10 6UF,51.66,-3.841306
+W98049,Uplands Surgery,Swansea,Swansea Bay UHB,9397.0,6.0,1566.0,23.2,SA2 0LJ,51.618364,-3.970412
+W98053,University Health Centre,Swansea,Swansea Bay UHB,8221.0,4.0,2055.0,0.3,SA2 8PG,51.609631,-3.980635
+W98055,Kings Road Surgery,Swansea,Swansea Bay UHB,3750.0,5.0,750.0,28.7,SA3 4AJ,51.573626,-4.003357
+W98056,Harbourside Health Centre,Swansea,Swansea Bay UHB,5344.0,4.0,1336.0,14.7,SA1 8QY,51.620582,-3.924568
+W98057,Sa1 Medical Centre,Swansea,Swansea Bay UHB,8477.0,8.0,1060.0,11.3,SA1 8QY,51.620582,-3.924568
+W98608,Abertawe Medical Partnership,Swansea,Swansea Bay UHB,6363.0,8.0,795.0,15.4,SA1 4DF,51.618001,-3.953942
+W98612,Cheriton Medical Centre,Swansea,Swansea Bay UHB,2028.0,2.0,1014.0,13.0,SA5 5LB,51.649009,-3.974256
+W98627,Cwmavon Health Centre,Neath Port Talbot,Swansea Bay UHB,2318.0,2.0,1159.0,21.3,SA12 9PY,51.616843,-3.758192
+W98785,Alfred St. Primary Care Centre,Neath Port Talbot,Swansea Bay UHB,2445.0,6.0,408.0,17.9,SA11 1EF,51.661545,-3.805496
