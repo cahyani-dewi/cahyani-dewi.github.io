@@ -1,0 +1,23 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {"text": "Welsh speakers are concentrated in the north and west", "subtitle": "% aged 3+ who can speak Welsh, Census 2021. Source: ONS; Welsh Government", "anchor": "start"},
+  "config": {"view": {"stroke": "transparent"}},
+  "width": 420, "height": 480,
+  "projection": {"type": "mercator"},
+  "data": {"url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/topo_lad.json", "format": {"type": "topojson", "feature": "lad"}},
+  "transform": [{
+    "lookup": "properties.LAD13CD",
+    "from": {"data": {"url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/welsh_speakers_2021.csv"}, "key": "la_code",
+             "fields": ["la_name", "pct_welsh", "pct_welsh_age5_15", "change_pp"]}
+  }],
+  "mark": {"type": "geoshape", "stroke": "white", "strokeWidth": 0.6},
+  "encoding": {
+    "color": {"field": "pct_welsh", "type": "quantitative", "scale": {"scheme": "reds"}, "legend": {"title": "% speak Welsh"}},
+    "tooltip": [
+      {"field": "la_name", "title": "Local authority"},
+      {"field": "pct_welsh", "type": "quantitative", "title": "% speak Welsh (all 3+)", "format": ".1f"},
+      {"field": "pct_welsh_age5_15", "type": "quantitative", "title": "% aged 5–15 speak Welsh", "format": ".1f"},
+      {"field": "change_pp", "type": "quantitative", "title": "Change since 2011 (pts)", "format": "+.1f"}
+    ]
+  }
+}
