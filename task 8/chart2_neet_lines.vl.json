@@ -1,0 +1,194 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "title": {
+    "text": "One in five young Indonesians is not in work, education or training",
+    "subtitle": [
+      "Share of youth (15–24) not in employment, education or training (NEET), %. ILO estimates via World Bank.",
+      "Click a country in the legend (shift-click for more). Drag across the bottom chart to zoom."
+    ],
+    "anchor": "start",
+    "fontSize": 17,
+    "subtitleColor": "#555"
+  },
+  "data": {
+    "url": "data/neet_asean.csv"
+  },
+  "vconcat": [
+    {
+      "width": 560,
+      "height": 300,
+      "params": [
+        {
+          "name": "pick",
+          "select": {
+            "type": "point",
+            "fields": [
+              "country"
+            ]
+          },
+          "bind": "legend",
+          "value": [
+            {
+              "country": "Indonesia"
+            }
+          ]
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "point": {
+          "size": 28,
+          "filled": true
+        },
+        "interpolate": "monotone",
+        "clip": true
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": null,
+          "scale": {
+            "domain": {
+              "param": "brush"
+            }
+          },
+          "axis": {
+            "format": "d",
+            "tickCount": 8,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "neet_pct",
+          "type": "quantitative",
+          "title": "% of 15–24 year-olds",
+          "scale": {
+            "domain": [
+              0,
+              35
+            ]
+          }
+        },
+        "color": {
+          "field": "country",
+          "type": "nominal",
+          "title": "Click to highlight",
+          "scale": {
+            "domain": [
+              "Indonesia",
+              "Philippines",
+              "Lao PDR",
+              "Brunei",
+              "Myanmar",
+              "Thailand",
+              "Malaysia",
+              "Vietnam",
+              "Cambodia",
+              "Singapore"
+            ],
+            "range": [
+              "#d1495b",
+              "#2e5c8a",
+              "#7a5195",
+              "#ef8a2f",
+              "#8c6d31",
+              "#3a9e8f",
+              "#5b8bd6",
+              "#b5a136",
+              "#a05195",
+              "#6b7b8c"
+            ]
+          },
+          "legend": {
+            "orient": "right",
+            "labelFontSize": 12,
+            "symbolStrokeWidth": 3
+          }
+        },
+        "opacity": {
+          "condition": {
+            "param": "pick",
+            "value": 1
+          },
+          "value": 0.12
+        },
+        "strokeWidth": {
+          "condition": {
+            "param": "pick",
+            "value": 3
+          },
+          "value": 1.5
+        },
+        "tooltip": [
+          {
+            "field": "country",
+            "title": "Country"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "neet_pct",
+            "format": ".1f",
+            "title": "NEET %"
+          }
+        ]
+      }
+    },
+    {
+      "width": 560,
+      "height": 60,
+      "params": [
+        {
+          "name": "brush",
+          "select": {
+            "type": "interval",
+            "encodings": [
+              "x"
+            ]
+          }
+        }
+      ],
+      "mark": {
+        "type": "line",
+        "strokeWidth": 1,
+        "interpolate": "monotone"
+      },
+      "encoding": {
+        "x": {
+          "field": "year",
+          "type": "quantitative",
+          "title": "Drag here to zoom ↔",
+          "axis": {
+            "format": "d",
+            "tickCount": 8
+          }
+        },
+        "y": {
+          "field": "neet_pct",
+          "type": "quantitative",
+          "title": null,
+          "axis": null
+        },
+        "color": {
+          "condition": {
+            "test": "datum.country == 'Indonesia'",
+            "value": "#d1495b"
+          },
+          "value": "#d5dbe1"
+        },
+        "detail": {
+          "field": "country"
+        }
+      }
+    }
+  ],
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "font": "Helvetica, Arial, sans-serif"
+  }
+}
