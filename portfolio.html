@@ -339,7 +339,7 @@
         </section>
 
         <!-- ===== TASK 8 ===== -->
-        <section id="task8" class="task placeholder">
+        <section id="task8" class="task">
             <div class="task-head">
                 <span class="task-label">Portfolio Task 8</span>
                 <h2>Big Data</h2>
@@ -350,10 +350,22 @@
                 </div>
             </details>
             </div>
-            <figure id="Location11"></figure>
+            <h3>London's premium is on food, not coffee</h3>
+            <p>Using 2025 median prices for 11 iconic menu items (LSE Growth Lab, AutoCPI), I compared London with 11 other UK regions. A sausage roll costs 33% more in London than the UK median, dearer than anywhere else; coffee costs about the same everywhere. I excluded "English breakfast", which mixes tea and meals.</p>
+
+            <!-- Chart 1: London vs every other region, by item -->
+            <div class="chart-block">
+                <figure id="Location11"></figure>
+            </div>
+
+            <!-- Chart 2: sausage roll vs latte over time -->
+            <div class="chart-block">
+                <figure id="Location11b"></figure>
+            </div>
+            <p class="chart-note">Source: LSE Growth Lab, AutoCPI (menu photos), via the PP434 week 8 summary of 273,700 prices (<a href="https://github.com/jhellingsdata/LSE-PP434/tree/main/weeks/week08/data" target="_blank">menu_iconic_by_year_region.csv</a>). Medians in nominal £. "UK" covers all 25 city regions in the data, including London. Regions need at least 20 prices. 2025 is the latest full year.</p>
         </section>
 
-                <!-- ===== TASK 9 ===== -->
+        <!-- ===== TASK 9 ===== -->
         <section id="task9" class="task">
             <div class="task-head">
                 <span class="task-label">Portfolio Task 9</span>
@@ -447,7 +459,11 @@
         let figure_10_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%207/wales_health_choropleth.json";
         vegaEmbed('#Location10', figure_10_spec, {actions: false});
 
-        // Task 8: 
+        // Task 8: big data, London menu premium (AutoCPI menu prices)
+        let figure_11_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%208/london_premium.json";
+        vegaEmbed('#Location11', figure_11_spec, {actions: false});
+        let figure_11b_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%208/sausage_vs_latte.json";
+        vegaEmbed('#Location11b', figure_11b_spec, {actions: false});
         
         // Task 9: interactive charts (HCI learning years + NEET)
         let figure_12_spec = "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%209/school_learning_year.json";
