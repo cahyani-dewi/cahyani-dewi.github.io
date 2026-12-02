@@ -1,0 +1,349 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": "Sausage rolls carry a big London premium. Lattes carry almost none.",
+  "subtitle": "Median menu price, London vs all 25 UK city regions, 2017–2025. Shading = London premium"
+ },
+ "data": {
+  "values": [
+   {
+    "item": "Sausage roll",
+    "year": 2017,
+    "London": 3.5,
+    "UK": 3.0
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2018,
+    "London": 4.25,
+    "UK": 3.15
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2019,
+    "London": 4.0,
+    "UK": 3.5
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2020,
+    "London": 4.25,
+    "UK": 3.5
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2021,
+    "London": 4.0,
+    "UK": 3.25
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2022,
+    "London": 5.0,
+    "UK": 3.95
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2023,
+    "London": 5.5,
+    "UK": 4.0
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2024,
+    "London": 4.9,
+    "UK": 4.0
+   },
+   {
+    "item": "Sausage roll",
+    "year": 2025,
+    "London": 6.0,
+    "UK": 4.5
+   },
+   {
+    "item": "Latte",
+    "year": 2017,
+    "London": 2.7,
+    "UK": 2.5
+   },
+   {
+    "item": "Latte",
+    "year": 2018,
+    "London": 2.77,
+    "UK": 2.65
+   },
+   {
+    "item": "Latte",
+    "year": 2019,
+    "London": 2.95,
+    "UK": 2.8
+   },
+   {
+    "item": "Latte",
+    "year": 2020,
+    "London": 3.0,
+    "UK": 2.8
+   },
+   {
+    "item": "Latte",
+    "year": 2021,
+    "London": 3.0,
+    "UK": 2.95
+   },
+   {
+    "item": "Latte",
+    "year": 2022,
+    "London": 3.3,
+    "UK": 3.2
+   },
+   {
+    "item": "Latte",
+    "year": 2023,
+    "London": 3.5,
+    "UK": 3.5
+   },
+   {
+    "item": "Latte",
+    "year": 2024,
+    "London": 3.8,
+    "UK": 3.65
+   },
+   {
+    "item": "Latte",
+    "year": 2025,
+    "London": 4.0,
+    "UK": 3.95
+   }
+  ]
+ },
+ "facet": {
+  "column": {
+   "field": "item",
+   "type": "nominal",
+   "sort": [
+    "Sausage roll",
+    "Latte"
+   ],
+   "title": null,
+   "header": {
+    "labelFontSize": 14,
+    "labelFontWeight": "bold",
+    "labelColor": "#191919",
+    "labelAnchor": "start"
+   }
+  }
+ },
+ "spec": {
+  "width": 300,
+  "height": 260,
+  "encoding": {
+   "x": {
+    "field": "year",
+    "type": "quantitative",
+    "title": null,
+    "scale": {
+     "domain": [
+      2017,
+      2027.3
+     ]
+    },
+    "axis": {
+     "format": "d",
+     "values": [
+      2017,
+      2019,
+      2021,
+      2023,
+      2025
+     ],
+     "grid": false
+    }
+   }
+  },
+  "layer": [
+   {
+    "mark": {
+     "type": "area",
+     "color": "#f47230",
+     "opacity": 0.15
+    },
+    "encoding": {
+     "y": {
+      "field": "UK",
+      "type": "quantitative"
+     },
+     "y2": {
+      "field": "London"
+     }
+    }
+   },
+   {
+    "transform": [
+     {
+      "fold": [
+       "London",
+       "UK"
+      ],
+      "as": [
+       "area",
+       "price"
+      ]
+     },
+     {
+      "calculate": "datum.area + ' £' + format(datum.price, '.2f')",
+      "as": "lab"
+     }
+    ],
+    "layer": [
+     {
+      "mark": {
+       "type": "line",
+       "strokeWidth": 2.5,
+       "point": {
+        "size": 40,
+        "filled": true
+       }
+      },
+      "encoding": {
+       "y": {
+        "field": "price",
+        "type": "quantitative",
+        "title": null,
+        "scale": {
+         "domain": [
+          0,
+          7
+         ]
+        },
+        "axis": {
+         "format": ".0f",
+         "tickCount": 7,
+         "domain": false,
+         "ticks": false,
+         "labelExpr": "'£' + datum.label"
+        }
+       },
+       "color": {
+        "field": "area",
+        "type": "nominal",
+        "title": null,
+        "scale": {
+         "domain": [
+          "London",
+          "UK"
+         ],
+         "range": [
+          "#f47230",
+          "#257de0"
+         ]
+        },
+        "legend": null
+       },
+       "tooltip": [
+        {
+         "field": "item",
+         "title": "Item"
+        },
+        {
+         "field": "area",
+         "title": "Area"
+        },
+        {
+         "field": "year",
+         "title": "Year"
+        },
+        {
+         "field": "price",
+         "title": "Median price (£)",
+         "format": ".2f"
+        }
+       ]
+      }
+     },
+     {
+      "transform": [
+       {
+        "filter": "datum.year == 2025"
+       },
+       {
+        "filter": "datum.area == 'London'"
+       }
+      ],
+      "mark": {
+       "type": "text",
+       "align": "left",
+       "dx": 7,
+       "dy": -9,
+       "fontSize": 12,
+       "color": "#191919"
+      },
+      "encoding": {
+       "y": {
+        "field": "price",
+        "type": "quantitative"
+       },
+       "text": {
+        "field": "lab"
+       }
+      }
+     },
+     {
+      "transform": [
+       {
+        "filter": "datum.year == 2025"
+       },
+       {
+        "filter": "datum.area == 'UK'"
+       }
+      ],
+      "mark": {
+       "type": "text",
+       "align": "left",
+       "dx": 7,
+       "dy": 9,
+       "fontSize": 12,
+       "color": "#191919"
+      },
+      "encoding": {
+       "y": {
+        "field": "price",
+        "type": "quantitative"
+       },
+       "text": {
+        "field": "lab"
+       }
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "config": {
+  "font": "Inter, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "gridColor": "#e7e7e7",
+   "domainColor": "#c2c2c2",
+   "tickColor": "#c2c2c2",
+   "labelFontSize": 12,
+   "titleFontSize": 12
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#191919",
+   "fontSize": 17,
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 13,
+   "offset": 14
+  },
+  "legend": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "labelFontSize": 12
+  }
+ }
+}
