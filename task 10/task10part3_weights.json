@@ -1,0 +1,254 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "font": "Helvetica, Arial, sans-serif",
+  "axis": {
+   "labelColor": "#444",
+   "titleColor": "#444",
+   "gridColor": "#eee",
+   "domainColor": "#999",
+   "tickColor": "#999"
+  },
+  "legend": {
+   "labelColor": "#444",
+   "titleColor": "#444"
+  }
+ },
+ "title": {
+  "text": "What predicts learning outcomes across countries",
+  "subtitle": [
+   "Weight = change in test score (SD) for a 1 SD change in each input, holding the others fixed.",
+   "A Lasso bar at zero means Lasso dropped that input."
+  ],
+  "anchor": "start",
+  "fontSize": 17,
+  "subtitleColor": "#555"
+ },
+ "width": 440,
+ "height": 240,
+ "data": {
+  "values": [
+   {
+    "input": "GDP per capita (log)",
+    "model_label": "OLS",
+    "weight": 0.3704
+   },
+   {
+    "input": "Education spending, % GDP",
+    "model_label": "OLS",
+    "weight": -0.0415
+   },
+   {
+    "input": "Pupil\u2013teacher ratio",
+    "model_label": "OLS",
+    "weight": -0.0382
+   },
+   {
+    "input": "Secondary enrolment",
+    "model_label": "OLS",
+    "weight": -0.0656
+   },
+   {
+    "input": "Urban share",
+    "model_label": "OLS",
+    "weight": -0.0519
+   },
+   {
+    "input": "Child stunting (malnutrition)",
+    "model_label": "OLS",
+    "weight": -0.2301
+   },
+   {
+    "input": "Pre-primary enrolment",
+    "model_label": "OLS",
+    "weight": 0.1895
+   },
+   {
+    "input": "Trained teachers, % of primary",
+    "model_label": "OLS",
+    "weight": 0.1584
+   },
+   {
+    "input": "GDP per capita (log)",
+    "model_label": "Ridge",
+    "weight": 0.2123
+   },
+   {
+    "input": "Education spending, % GDP",
+    "model_label": "Ridge",
+    "weight": -0.0458
+   },
+   {
+    "input": "Pupil\u2013teacher ratio",
+    "model_label": "Ridge",
+    "weight": -0.08
+   },
+   {
+    "input": "Secondary enrolment",
+    "model_label": "Ridge",
+    "weight": 0.0424
+   },
+   {
+    "input": "Urban share",
+    "model_label": "Ridge",
+    "weight": 0.0155
+   },
+   {
+    "input": "Child stunting (malnutrition)",
+    "model_label": "Ridge",
+    "weight": -0.1699
+   },
+   {
+    "input": "Pre-primary enrolment",
+    "model_label": "Ridge",
+    "weight": 0.1322
+   },
+   {
+    "input": "Trained teachers, % of primary",
+    "model_label": "Ridge",
+    "weight": 0.1289
+   },
+   {
+    "input": "GDP per capita (log)",
+    "model_label": "Lasso (best)",
+    "weight": 0.3414
+   },
+   {
+    "input": "Education spending, % GDP",
+    "model_label": "Lasso (best)",
+    "weight": 0.0
+   },
+   {
+    "input": "Pupil\u2013teacher ratio",
+    "model_label": "Lasso (best)",
+    "weight": 0.0
+   },
+   {
+    "input": "Secondary enrolment",
+    "model_label": "Lasso (best)",
+    "weight": 0.0
+   },
+   {
+    "input": "Urban share",
+    "model_label": "Lasso (best)",
+    "weight": 0.0
+   },
+   {
+    "input": "Child stunting (malnutrition)",
+    "model_label": "Lasso (best)",
+    "weight": -0.1821
+   },
+   {
+    "input": "Pre-primary enrolment",
+    "model_label": "Lasso (best)",
+    "weight": 0.1344
+   },
+   {
+    "input": "Trained teachers, % of primary",
+    "model_label": "Lasso (best)",
+    "weight": 0.1089
+   }
+  ]
+ },
+ "encoding": {
+  "y": {
+   "field": "input",
+   "type": "nominal",
+   "title": null,
+   "sort": [
+    "GDP per capita (log)",
+    "Pre-primary enrolment",
+    "Trained teachers, % of primary",
+    "Education spending, % GDP",
+    "Secondary enrolment",
+    "Pupil\u2013teacher ratio",
+    "Urban share",
+    "Child stunting (malnutrition)"
+   ],
+   "axis": {
+    "labelLimit": 220,
+    "ticks": false,
+    "domain": false
+   }
+  },
+  "yOffset": {
+   "field": "model_label",
+   "sort": [
+    "OLS",
+    "Ridge",
+    "Lasso (best)"
+   ]
+  },
+  "x": {
+   "field": "weight",
+   "type": "quantitative",
+   "title": "Weight (SD per SD)"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "cornerRadiusEnd": 2
+   },
+   "encoding": {
+    "color": {
+     "field": "model_label",
+     "type": "nominal",
+     "title": null,
+     "scale": {
+      "domain": [
+       "OLS",
+       "Ridge",
+       "Lasso (best)"
+      ],
+      "range": [
+       "#b4b2a9",
+       "#257de0",
+       "#f47230"
+      ]
+     },
+     "legend": {
+      "orient": "bottom-right",
+      "fillColor": "white"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "input",
+      "title": "Input"
+     },
+     {
+      "field": "model_label",
+      "title": "Model"
+     },
+     {
+      "field": "weight",
+      "title": "Weight",
+      "format": "+.3f"
+     }
+    ]
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "weight": 0
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#888780"
+   },
+   "encoding": {
+    "y": null,
+    "yOffset": null
+   }
+  }
+ ]
+}
