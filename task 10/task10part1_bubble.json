@@ -1,0 +1,274 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+ "config": {
+  "view": {
+   "stroke": null
+  },
+  "font": "Helvetica, Arial, sans-serif",
+  "axis": {
+   "labelColor": "#444",
+   "titleColor": "#444",
+   "gridColor": "#eee",
+   "domainColor": "#999",
+   "tickColor": "#999"
+  },
+  "legend": {
+   "labelColor": "#444",
+   "titleColor": "#444"
+  }
+ },
+ "title": {
+  "text": "Twelve years in school, eight years' worth of learning",
+  "subtitle": [
+   "Each bubble is a country, sized by population. The dashed line is where every school year",
+   "produces a full year of learning; the distance below it is the learning gap. Hover for details."
+  ],
+  "anchor": "start",
+  "fontSize": 17,
+  "subtitleColor": "#555"
+ },
+ "width": 520,
+ "height": 420,
+ "data": {
+  "url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%2010/task10part1_bubble.csv"
+ },
+ "encoding": {
+  "x": {
+   "field": "exp_years",
+   "type": "quantitative",
+   "title": "Expected years of schooling",
+   "scale": {
+    "domain": [
+     3,
+     14.5
+    ],
+    "nice": false
+   }
+  },
+  "y": {
+   "field": "lays",
+   "type": "quantitative",
+   "title": "Learning-adjusted years of schooling",
+   "scale": {
+    "domain": [
+     2,
+     14.5
+    ],
+    "nice": false
+   }
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "exp_years": 3,
+      "lays": 3
+     },
+     {
+      "exp_years": 14.5,
+      "lays": 14.5
+     }
+    ]
+   },
+   "mark": {
+    "type": "line",
+    "strokeDash": [
+     6,
+     4
+    ],
+    "color": "#888780",
+    "clip": true
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "exp_years": 4.4,
+      "lays": 4.9
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "text": "years in school = years learned",
+    "angle": 323,
+    "align": "left",
+    "color": "#888780",
+    "fontSize": 11
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "exp_years": 12.3883724212647,
+      "lays": 7.82776832580566,
+      "lays_end": 12.3883724212647
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "strokeDash": [
+     2,
+     3
+    ],
+    "color": "#f47230",
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "y2": {
+     "field": "lays_end"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "exp_years": 12.3883724212647,
+      "lays": 10.10807037353518
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "text": "gap: 4.6 years",
+    "align": "right",
+    "dx": -6,
+    "color": "#f47230",
+    "fontSize": 11
+   }
+  },
+  {
+   "mark": {
+    "type": "circle",
+    "stroke": "white",
+    "strokeWidth": 0.8
+   },
+   "encoding": {
+    "size": {
+     "field": "pop_m",
+     "type": "quantitative",
+     "title": "Population (m)",
+     "scale": {
+      "type": "sqrt",
+      "range": [
+       8,
+       1400
+      ]
+     },
+     "legend": null
+    },
+    "color": {
+     "field": "group",
+     "type": "nominal",
+     "title": null,
+     "scale": {
+      "domain": [
+       "Indonesia",
+       "Other ASEAN",
+       "Rest of world"
+      ],
+      "range": [
+       "#f47230",
+       "#257de0",
+       "#b4b2a9"
+      ]
+     },
+     "legend": {
+      "orient": "top-left",
+      "fillColor": "white"
+     }
+    },
+    "opacity": {
+     "condition": {
+      "test": "datum.group == 'Rest of world'",
+      "value": 0.45
+     },
+     "value": 0.85
+    },
+    "tooltip": [
+     {
+      "field": "country",
+      "title": "Country"
+     },
+     {
+      "field": "exp_years",
+      "title": "Years in school",
+      "format": ".1f"
+     },
+     {
+      "field": "lays",
+      "title": "Years of learning",
+      "format": ".1f"
+     },
+     {
+      "field": "learning_gap",
+      "title": "Gap (years)",
+      "format": ".1f"
+     },
+     {
+      "field": "pop_m",
+      "title": "Population (m)",
+      "format": ",.0f"
+     }
+    ]
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": {
+      "field": "iso3",
+      "oneOf": [
+       "VNM",
+       "PHL",
+       "SGP",
+       "THA",
+       "MYS",
+       "KHM"
+      ]
+     }
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 8,
+    "dy": 1,
+    "fontSize": 11,
+    "color": "#333"
+   },
+   "encoding": {
+    "text": {
+     "field": "country"
+    }
+   }
+  },
+  {
+   "transform": [
+    {
+     "filter": "datum.iso3 == 'IDN'"
+    }
+   ],
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 10,
+    "dy": 1,
+    "fontSize": 12.5,
+    "fontWeight": "bold",
+    "color": "#f47230"
+   },
+   "encoding": {
+    "text": {
+     "field": "country"
+    }
+   }
+  }
+ ]
+}
