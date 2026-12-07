@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cahyani Dewi | Smoke Goes North, Money Goes South</title>
+<meta name="claude:search" content="A long-form data story on Indonesia's forest and land fires: when they burn, where, which corporate groups' concessions the fires are detected in, and how the smoke reaches Singapore. Built in the same layout as a data visualisation portfolio, with a sticky section bar, act cards, interactive Vega-Lite charts and replication notes, in smoke-and-ember colours.">
+<meta name="description" content="How far can open data trace Southeast Asia's haze back to who burns the land, and who profits from it?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<!-- Same stylesheet as the rest of the site (index, project, portfolio) -->
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* VOICE: a long-read data story inside the site's own portfolio layout
+   IDEA: the portfolio's task cards become the story's acts (When, Where, Who burns, Who breathes)
+   PICTURE: the charts themselves; a strip of three live headline figures under the banner
+   COLOUR and TYPE: "smoke and ember" overrides only the colour variables of the shared stylesheet; fonts unchanged
+   LAYOUT: shared navbar, banner, .content column and sticky .task-tabs; page-only additions below */
+:root{
+  --ink:#2a2420;          /* charcoal instead of slate */
+  --muted:#6b625b;        /* warm ash grey */
+  --accent:#a8400e;       /* deep ember: links, labels, active tab */
+  --bg:#faf7f3;           /* ash white */
+  --card:#ffffff;
+  --line:#ece3d9;         /* warm border */
+  --banner-from:#f3dcc6;  /* haze */
+  --banner-to:#d98b5f;    /* ember glow */
+  --fire:#d94801;         /* the data's fire orange, for headline figures */
+  --haze:#1757ac;         /* the data's haze blue */
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.banner h1,.banner p{color:var(--ink)}
+.banner .byline{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--ink);opacity:.85;margin-top:10px}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a class="brand" href="../index.html">Cahyani Dewi</a>
+  <div class="links">
+    <a href="../index.html">Home</a>
+    <a href="../project.html">Project</a>
+    <a href="../portfolio.html">Portfolio</a>
+    <a href="../about.html">About</a>
+  </div>
+</nav>
+
+<header class="banner">
+  <h1>Smoke Goes North, Money Goes South</h1>
+  <p>Tracing Southeast Asia's haze from Indonesia's burning land to the companies behind the concessions, and the air across the Strait</p>
+  <p class="byline">Final project · PP434 Automated Data Visualisation for Public Policy, LSE · December 2026</p>
+</header>
+
+<main class="content">
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:8px 0 26px}
+.figs .fig1{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.figs .big{font-family:Inter,system-ui,sans-serif;font-size:clamp(28px,4.2vw,40px);font-weight:700;line-height:1;color:var(--fire);white-space:nowrap}
+.figs .fig1:last-child .big{color:var(--haze)}
+.figs .lab{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.45}
+@media(max-width:640px){.figs{grid-template-columns:1fr}}
+</style>
+<section class="figs" aria-label="Headline figures">
+  <div class="fig1"><div class="big" id="f-total">578,460</div><div class="lab" id="f-total-l">fire detections (hotspots) in Indonesia in 2026, to 6 December</div></div>
+  <div class="fig1"><div class="big" id="f-rank">2nd</div><div class="lab" id="f-rank-l">worst fire year since 2015, after 2015 itself</div></div>
+  <div class="fig1"><div class="big" id="f-bad">39 days</div><div class="lab" id="f-bad-l">of unhealthy air in Singapore during the 2026 fire season</div></div>
+</section>
+
+<nav class="task-tabs" aria-label="Sections">
+  <a href="#intro">Introduction</a>
+  <a href="#when">When</a>
+  <a href="#where">Where</a>
+  <a href="#who-burns">Who burns</a>
+  <a href="#who-breathes">Who breathes</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
+
+<style>
+.story figure{margin:18px 0 6px;width:100%;min-height:300px}
+.story .chart-note{font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--muted);line-height:1.5;margin:4px 0 12px}
+.story .callout{border-left:3px solid var(--accent);padding:2px 0 2px 16px;margin:18px 0}
+.story .err{font-family:Inter,system-ui,sans-serif;color:#b42318;font-size:14px}
+.story .vega-bindings{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--muted);margin-top:8px}
+.story .vega-bindings input[type=range]{accent-color:var(--accent)}
+.task-tabs a.active{border-color:var(--accent)}
+</style>
+<div class="story">
+
+<section id="intro" class="task">
+  <div class="task-head">
+    <span class="task-label">Introduction</span>
+    <h2>How far can open data trace the haze back to who burns the land?</h2>
+  </div>
+  <p>Almost every dry season, fires burn across Indonesia's peatlands and plantations, and a grey haze drifts over Sumatra, Kalimantan and across the Strait of Malacca to Singapore and Malaysia. The haze is often framed as a natural disaster that arrives with El Niño. But the land that burns is held under licences, much of it by plantation and pulpwood companies, some of them part of business groups headquartered in Singapore and Malaysia.</p>
+  <p>This project follows the fires through four questions: <b>when</b> they burn, <b>where</b>, inside <b>whose concessions</b>, and <b>who breathes</b> the smoke.</p>
+  <details class="brief"><summary>The data and how it was built</summary>
+    <div class="brief-body">
+      <p>Fire locations come from NASA's <a href="https://firms.modaps.eosdis.nasa.gov/">FIRMS</a>: every heat detection by the VIIRS instrument (375 m) over Indonesia since January 2015, about 2.6 million after cleaning. Regency boundaries come from <a href="https://www.geoboundaries.org/">geoBoundaries</a>, the El Niño index from <a href="https://www.cpc.ncep.noaa.gov/data/indices/">NOAA</a>, Singapore's 24-hour PSI from the National Environment Agency on <a href="https://data.gov.sg/">data.gov.sg</a>, and company and group data from WALHI's 2026 report <i>Who Are Behind the Fires?</i>.</p>
+      <p>A Python pipeline in Google Colab (pandas, geopandas, requests) downloads and cleans everything through public APIs; the charts are Vega-Lite specs that read its output files, so the page updates when the pipeline runs again. The three figures above are calculated from those files when the page loads.</p>
+      <ul>
+        <li>A free FIRMS key is stored as a Colab secret, never in the code. Requests run 5 days at a time and are cached, so reruns fetch only new days.</li>
+        <li>A hotspot is a satellite heat detection, not a confirmed fire. Low-confidence detections are dropped.</li>
+        <li>Non-fire heat is removed: detections FIRMS labels as volcanoes, industry or offshore platforms, detections in the same ~1 km grid squares, and squares hot in at least 9 different months within one year (smelters, mines, refineries).</li>
+      </ul>
+    </div>
+  </details>
+</section>
+
+<section id="when" class="task">
+  <div class="task-head">
+    <span class="task-label">Act 1 · When</span>
+    <h2>Indonesia's worst fire seasons come in drought years</h2>
+  </div>
+  <p>Fires are rare for most of the year and explode in September and October when the dry season runs long. Four seasons stand out: 2015, 2019, 2023 and 2026. In October 2015 alone, satellites recorded almost 290,000 hotspots. Three of the four big years were El Niño years, when Pacific warming suppresses rain over Indonesia; 2019 was driven by a different pattern in the Indian Ocean. And 2018 shows El Niño alone is not enough: a weak event brought only a modest season.</p>
+  <figure id="chart1"></figure>
+  <p class="chart-note">Source: NASA FIRMS VIIRS 375 m; NOAA Relative Oceanic Niño Index (RONI). El Niño year: RONI at or above +0.5 °C in a season centred on July–October. The current month appears once complete.</p>
+  <details class="brief"><summary>Notes for replication</summary>
+    <div class="brief-body"><ul>
+      <li>NASA stopped producing new data from the Suomi-NPP satellite on 2 November 2026. From that day the series continues with NOAA-20, which carries the same instrument. Over June to November 2026, when both satellites observed, NOAA-20 detected 1.03 times as many hotspots and daily counts correlated at Spearman ρ = 0.92, so the two are joined without adjustment.</li>
+      <li>Archive (quality-checked) data is used where available, near-real-time data after that. Days with no satellite coverage are blank, not zero.</li>
+    </ul></div>
+  </details>
+</section>
+
+<section id="where" class="task">
+  <div class="task-head">
+    <span class="task-label">Act 2 · Where</span>
+    <h2>Fires concentrate in South Sumatra, Kalimantan and Merauke</h2>
+  </div>
+  <p>Most of the burning happens in a few places: the peatlands of South Sumatra and Central and West Kalimantan, and Merauke in southern Papua. Across 2015–2026, the three regencies with the most hotspots were Merauke (about 181,000), Ogan Komering Ilir in South Sumatra (162,000) and Ketapang in West Kalimantan (113,000). Merauke is the site of a national food and energy estate, where large areas are being cleared for rice and sugar cane. Drag the slider to see how the pattern shifts from year to year.</p>
+  <figure id="chart2"></figure>
+  <p class="chart-note">Source: NASA FIRMS VIIRS 375 m; regency boundaries from geoBoundaries IDN ADM2 (CC BY 4.0). Hover a regency for its count.</p>
+  <details class="brief"><summary>Notes for replication</summary>
+    <div class="brief-body"><ul>
+      <li>Each hotspot is matched to the regency polygon it falls in, using full-detail boundaries so coastal peat fires are not lost; a point on a shared border counts once. Density is hotspots per 1,000 km² of regency area.</li>
+      <li>The boundaries represent 2020, with 34 provinces; Papua has since been split into more provinces.</li>
+      <li>Vega-Lite (d3-geo) needs polygons wound clockwise, the opposite of the GeoJSON standard, so the pipeline rewinds them and rounds coordinates to about 11 m.</li>
+    </ul></div>
+  </details>
+</section>
+
+<section id="who-burns" class="task">
+  <div class="task-head">
+    <span class="task-label">Act 3 · Who burns</span>
+    <h2>Fires are detected inside concessions of Singapore- and Malaysia-based groups</h2>
+  </div>
+  <p>Satellites cannot say who lit a fire, but they can say whose land it was detected on. WALHI overlaid 2026 hotspots on oil palm and forestry concession maps and traced each company to its parent group. Among groups headquartered in Singapore and Malaysia, concessions linked to Singapore-based groups had about 2,140 hotspots between January and September 2026, eight times the 259 in Malaysian-linked ones. Concessions of Sinar Mas companies alone had 899.</p>
+  <figure id="chart4"></figure>
+  <p class="chart-note">Source: WALHI (2026), <i>Who Are Behind the Fires?</i>, appendix (hotspots above 80% confidence from NASA FIRMS and the Indonesian ministry's SiPongi). Headquarters as classified by WALHI. WALHI is an environmental advocacy NGO; its figures are its own analysis, not official statistics.</p>
+  <p class="callout">Companies are not the whole story. In Merauke's national strategic project areas, WALHI counted 674 hotspots in clusters managed by government ministries between January and August 2026, against 133 in company-run estates.</p>
+  <details class="brief"><summary>Notes for replication</summary>
+    <div class="brief-body"><ul>
+      <li>A hotspot inside a concession shows where fire was detected, not who started it. Fires can spread in from outside, and land can be burned by others.</li>
+      <li>WALHI's tables were transcribed by hand. Two companies appear under two groups in the report's appendix; each is counted once here. The report gives two different shares of hotspots inside concessions (about 32% and nearly 50%), for slightly different periods.</li>
+      <li>WALHI uses higher-confidence detections and different sensors from the rest of this page, so its counts are not directly comparable with the FIRMS totals.</li>
+    </ul></div>
+  </details>
+</section>
+
+<section id="who-breathes" class="task">
+  <div class="task-head">
+    <span class="task-label">Act 4 · Who breathes</span>
+    <h2>The more Indonesia burns, the more days Singapore breathes unhealthy air</h2>
+  </div>
+  <p>When the southwest monsoon blows from June to September, smoke from Sumatra and Kalimantan crosses to Singapore. In 2015, the worst season, Singapore had 46 days of unhealthy air, and the 24-hour PSI reached 322, the "hazardous" band, on 25 September. In 2026 it had 39 days; in six quiet years, none. Each dot below is one fire season.</p>
+  <figure id="chart5a"></figure>
+  <p>Day by day, Singapore's air rises and falls with the fire count. Pick a year to compare the big seasons.</p>
+  <figure id="chart5b"></figure>
+  <p class="chart-note">Source: NASA FIRMS VIIRS 375 m; NEA 24-hour PSI via data.gov.sg, highest of Singapore's five regions each day. Unhealthy: PSI above 100.</p>
+  <details class="brief"><summary>Notes for replication</summary>
+    <div class="brief-body"><ul>
+      <li>In each heavy fire year (2015, 2019, 2023, 2026), daily hotspots in Sumatra and Kalimantan and Singapore's PSI correlate at Spearman ρ ≈ 0.7–0.85; in quiet years only ≈ 0.05–0.3. Pooled over 1,836 fire-season days, the link is strongest one day after the fires (ρ = 0.57).</li>
+      <li>Split by island, the Sumatra link peaks one day later and then fades, as smoke transport would; the Kalimantan link stays flat. This fits the monsoon winds, which blow from Sumatra towards Singapore.</li>
+      <li>This is association, not proof of cause. Wind is not modelled, both series rise through the season, and day-to-day changes are not correlated (the 24-hour PSI is itself a rolling average).</li>
+      <li>The PSI history file writes dates day first (1/4/2014 is 1 April 2014); the pipeline parses it explicitly.</li>
+    </ul></div>
+  </details>
+</section>
+
+<section id="who-buys" class="task">
+  <div class="task-head">
+    <span class="task-label">Act 5 · Who buys</span>
+    <h2>Next: where the palm oil from fire-prone regencies goes</h2>
+  </div>
+  <p>The last step of the chain is in progress. Using <a href="https://trase.earth/">Trase</a> supply-chain data for Indonesian palm oil, the plan is to follow production from the regencies with the most fires to exporters and destination countries.</p>
+</section>
+
+<section id="conclusion" class="task">
+  <div class="task-head">
+    <span class="task-label">Conclusion</span>
+    <h2>The haze can be traced a long way, and the levers sit on both sides of the Strait</h2>
+  </div>
+  <p>Twelve years of satellite records show the fires are seasonal and concentrated: a handful of regencies, mostly peatland and new estates, in drought years. Hotspots are detected inside concessions of groups headquartered in Singapore and Malaysia, and the smoke returns to Singapore, where the worst seasons bring weeks of unhealthy air.</p>
+  <p>That chain points to levers beyond Indonesia's borders: the 2002 ASEAN Agreement on Transboundary Haze Pollution; Singapore's Transboundary Haze Pollution Act of 2014, which allows action against companies that cause haze in Singapore; and the no-deforestation, no-peat commitments of buyers and traders further down the supply chain.</p>
+  <details class="brief" open><summary>Limitations</summary>
+    <div class="brief-body"><ul>
+      <li>A hotspot is a heat detection, not a confirmed fire, and fire inside a concession does not show who lit it.</li>
+      <li>Company links rely on one advocacy organisation's analysis for one year.</li>
+      <li>The haze link is an association; wind and other pollution sources are not modelled.</li>
+      <li>Some unlabelled industrial heat sources may remain in the fire data (around 0.1% of detections).</li>
+    </ul></div>
+  </details>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <p>© 2026 Cahyani Dewi · London School of Economics · Data: NASA FIRMS, geoBoundaries, NOAA CPC, NEA/data.gov.sg, WALHI</p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/build/vega-lite.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js"></script>
+<script>
+{
+  // ---- charts ----
+  const charts = {
+    chart1: "charts/chart1_monthly_hotspots.vl.json",
+    chart2: "charts/chart2_regency_map.vl.json",
+    chart4: "charts/chart4_groups_by_origin.vl.json",
+    chart5a: "charts/chart5a_haze_seasons.vl.json",
+    chart5b: "charts/chart5b_haze_daily.vl.json"
+  };
+  for (const [id, file] of Object.entries(charts)) {
+    vegaEmbed("#" + id, file, {actions: false}).catch(err => {
+      const p = document.createElement("p");
+      p.className = "err";
+      p.textContent = "This chart could not load (" + file + "): " + err.message;
+      document.getElementById(id).replaceChildren(p);
+      console.error(err);
+    });
+  }
+
+  // ---- highlight the section tab in view, like the portfolio's tab bar ----
+  const tabs = [...document.querySelectorAll(".task-tabs a")];
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const e of entries) {
+      if (!e.isIntersecting) continue;
+      for (const a of tabs) a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+    }
+  }, {rootMargin: "-45% 0px -50% 0px"});
+  document.querySelectorAll(".story section.task").forEach(s => sectionObserver.observe(s));
+
+  // ---- headline figures, calculated from the pipeline's files ----
+  const csv = async url => {
+    const t = await (await fetch(url)).text();
+    const [head, ...rows] = t.trim().split(/\r?\n/).map(l => l.split(","));
+    return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+  };
+  const n = x => Number(x);
+  const fmt = x => x.toLocaleString("en-GB");
+  const ord = k => k + (["th","st","nd","rd"][(k % 100 > 10 && k % 100 < 14) ? 0 : Math.min(k % 10, 4) % 4] || "th");
+  const months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const set = (id, text) => { document.getElementById(id).textContent = text; };
+
+  (async () => {
+    try {
+      const m = await csv("data/out/fires_monthly_national.csv");
+      const byYear = {};
+      for (const r of m) byYear[r.year] = (byYear[r.year] || 0) + n(r.hotspots);
+      const years = Object.keys(byYear).map(Number).sort((a, b) => a - b);
+      const latest = years[years.length - 1], first = years[0];
+      const ranked = years.slice().sort((a, b) => byYear[b] - byYear[a]);
+      const rank = ranked.indexOf(latest) + 1;
+      const lastMonth = Math.max(...m.filter(r => n(r.year) === latest).map(r => n(r.month)));
+      set("f-total", fmt(byYear[latest]));
+      set("f-total-l", `fire detections (hotspots) in Indonesia in ${latest}, January to ${months[lastMonth - 1]}`);
+      set("f-rank", rank === 1 ? "Worst" : ord(rank));
+      set("f-rank-l", rank === 1 ? `fire year since ${first}` :
+        `worst fire year since ${first}` + (rank === 2 ? `, after ${ranked[0]}` : ""));
+    } catch (e) { console.error(e); }
+    try {
+      const d = await csv("data/out/fires_vs_singapore_psi_daily.csv");
+      const latest = Math.max(...d.map(r => n(r.date.slice(0, 4))));
+      const bad = d.filter(r => n(r.date.slice(0, 4)) === latest && n(r.psi_24h_daily_max) > 100).length;
+      set("f-bad", bad === 1 ? "1 day" : `${bad} days`);
+      set("f-bad-l", `of unhealthy air in Singapore during the ${latest} fire season (24-hour PSI above 100)`);
+    } catch (e) { console.error(e); }
+  })();
+}
+</script>
+</body>
+</html>
