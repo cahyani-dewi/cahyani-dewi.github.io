@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smoke Goes North, Money Goes South</title>
+  <script src="https://cdn.jsdelivr.net/npm/vega@5.30.0/build/vega.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-lite@5.21.0/build/vega-lite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vega-embed@6.26.0/build/vega-embed.min.js"></script>
+  <style>
+    body { font-family: Inter, system-ui, sans-serif; max-width: 1040px; margin: 0 auto; padding: 32px 16px; color: #191919; }
+    .chart { width: 100%; margin-bottom: 48px; }
+  </style>
+</head>
+<body>
+  <div id="chart1" class="chart"></div>
+  <div id="chart2" class="chart"></div>
+  <script>
+    vegaEmbed("#chart1", "charts/chart1_monthly_hotspots.vl.json", { actions: false });
+    vegaEmbed("#chart2", "charts/chart2_regency_map.vl.json", { actions: false });
+  </script>
+</body>
+</html>
