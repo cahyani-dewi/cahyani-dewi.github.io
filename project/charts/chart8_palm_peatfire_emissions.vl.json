@@ -1,0 +1,249 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Emissions from fires on peat attributed to palm oil, by first country of import, million tonnes CO2e, per Trase.",
+  "title": {
+    "text": "Most peat-fire emissions linked to palm oil stay in Indonesia's own market",
+    "subtitle": "Emissions from fires on peat attributed to palm oil, by first country of import (million tonnes CO₂e)"
+  },
+  "width": "container",
+  "height": 320,
+  "config": {
+    "autosize": {
+      "type": "fit",
+      "contains": "padding"
+    },
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/out/trase_palm_peatfire_emissions_by_country.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "peat_fire_tco2e": "number",
+        "palm_t": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "datum.country_of_first_import == 'INDONESIA' ? 'Indonesia (domestic use)' : datum.country_of_first_import == 'CHINA (MAINLAND)' ? 'China' : datum.country_of_first_import == 'INDIA' ? 'India' : 'Other countries'",
+      "as": "where"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "peat_fire_tco2e",
+          "as": "t"
+        },
+        {
+          "op": "sum",
+          "field": "palm_t",
+          "as": "palm"
+        }
+      ],
+      "groupby": [
+        "year",
+        "where"
+      ]
+    },
+    {
+      "calculate": "datum.t / 1e6",
+      "as": "mt"
+    },
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "mt",
+          "as": "year_mt"
+        },
+        {
+          "op": "sum",
+          "field": "palm",
+          "as": "year_palm"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "calculate": "indexof(['Indonesia (domestic use)', 'China', 'India', 'Other countries'], datum.where)",
+      "as": "order"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5,
+        "width": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "mt",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": null,
+          "scale": {
+            "domainMax": 125
+          },
+          "axis": {
+            "labelExpr": "datum.value + ' Mt'",
+            "tickCount": 5
+          }
+        },
+        "color": {
+          "field": "where",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "China",
+              "Indonesia (domestic use)",
+              "India",
+              "Other countries"
+            ],
+            "range": [
+              "#257de0",
+              "#f47230",
+              "#00b894",
+              "#f2a600"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square"
+          }
+        },
+        "order": {
+          "field": "order",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "where",
+            "title": "Oil went to"
+          },
+          {
+            "field": "mt",
+            "type": "quantitative",
+            "format": ".1f",
+            "title": "Peat-fire emissions (Mt CO₂e)"
+          },
+          {
+            "field": "palm",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Palm oil (tonnes)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.where == 'Indonesia (domestic use)'"
+        },
+        {
+          "calculate": "format(datum.year_mt, '.0f') + ' Mt'",
+          "as": "total"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -4,
+        "fontSize": 10.5,
+        "color": "#666666"
+      },
+      "encoding": {
+        "y": {
+          "field": "year_mt",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "total"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.where == 'Indonesia (domestic use)' && datum.year_mt > 40"
+        },
+        {
+          "calculate": "['Domestic: ' + format(datum.mt / datum.year_mt, '.0%') + ' of emissions,', format(datum.palm / datum.year_palm, '.0%') + ' of the oil']",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -19,
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "color": "#191919",
+        "lineHeight": 13
+      },
+      "encoding": {
+        "y": {
+          "field": "year_mt",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}
