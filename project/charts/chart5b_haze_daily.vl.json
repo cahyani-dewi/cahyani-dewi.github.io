@@ -1,0 +1,343 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "One fire season day by day: hotspots in Sumatra and Kalimantan above, Singapore's 24-hour PSI below.",
+  "title": {
+    "text": "Day by day: the smoke follows the fires",
+    "subtitle": "Hotspots in Sumatra and Kalimantan (top) and Singapore's air (bottom), June–October. Pick a year."
+  },
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/out/fires_vs_singapore_psi_daily.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "hotspots": "number",
+        "psi_24h_daily_max": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "season",
+      "value": 2015,
+      "bind": {
+        "input": "select",
+        "options": [
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "name": "Fire season "
+      }
+    }
+  ],
+  "resolve": {
+    "scale": {
+      "x": "shared"
+    }
+  },
+  "vconcat": [
+    {
+      "width": 860,
+      "height": 150,
+      "transform": [
+        {
+          "filter": "year(datum.date) == season"
+        }
+      ],
+      "mark": {
+        "type": "bar",
+        "color": "#f47230",
+        "cornerRadiusEnd": 1
+      },
+      "encoding": {
+        "x": {
+          "field": "date",
+          "type": "temporal",
+          "timeUnit": "yearmonthdate",
+          "title": null,
+          "axis": {
+            "labels": false,
+            "grid": false
+          }
+        },
+        "y": {
+          "field": "hotspots",
+          "type": "quantitative",
+          "title": "Hotspots per day",
+          "axis": {
+            "labelExpr": "datum.value == 0 ? '0' : format(datum.value, '~s')",
+            "tickCount": 4
+          }
+        },
+        "tooltip": [
+          {
+            "field": "date",
+            "type": "temporal",
+            "format": "%-d %B %Y",
+            "title": "Date"
+          },
+          {
+            "field": "hotspots",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Hotspots"
+          }
+        ]
+      }
+    },
+    {
+      "width": 860,
+      "height": 170,
+      "layer": [
+        {
+          "data": {
+            "values": [
+              {
+                "y": 100,
+                "y2": 400
+              }
+            ]
+          },
+          "mark": {
+            "type": "rect",
+            "color": "#f7f7f7"
+          },
+          "encoding": {
+            "y": {
+              "field": "y",
+              "type": "quantitative"
+            },
+            "y2": {
+              "field": "y2"
+            }
+          }
+        },
+        {
+          "data": {
+            "values": [
+              {
+                "y": 100
+              }
+            ]
+          },
+          "layer": [
+            {
+              "mark": {
+                "type": "rule",
+                "color": "#666666",
+                "strokeDash": [
+                  3,
+                  3
+                ]
+              },
+              "encoding": {
+                "y": {
+                  "field": "y",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "baseline": "bottom",
+                "x": 4,
+                "dy": -3,
+                "fontSize": 10,
+                "color": "#666666"
+              },
+              "encoding": {
+                "y": {
+                  "field": "y",
+                  "type": "quantitative"
+                },
+                "text": {
+                  "value": "unhealthy (above 100)"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "transform": [
+            {
+              "filter": "year(datum.date) == season"
+            }
+          ],
+          "mark": {
+            "type": "line",
+            "color": "#257de0",
+            "strokeWidth": 2,
+            "strokeJoin": "round"
+          },
+          "encoding": {
+            "x": {
+              "field": "date",
+              "type": "temporal",
+              "timeUnit": "yearmonthdate",
+              "title": null,
+              "axis": {
+                "format": "%b",
+                "tickCount": {
+                  "interval": "month",
+                  "step": 1
+                },
+                "grid": false
+              }
+            },
+            "y": {
+              "field": "psi_24h_daily_max",
+              "type": "quantitative",
+              "title": "Singapore 24-hr PSI",
+              "scale": {
+                "domain": [
+                  0,
+                  360
+                ],
+                "clamp": true
+              }
+            },
+            "tooltip": [
+              {
+                "field": "date",
+                "type": "temporal",
+                "format": "%-d %B %Y",
+                "title": "Date"
+              },
+              {
+                "field": "psi_24h_daily_max",
+                "type": "quantitative",
+                "title": "24-hr PSI (highest region)"
+              }
+            ]
+          }
+        },
+        {
+          "transform": [
+            {
+              "filter": "year(datum.date) == season"
+            },
+            {
+              "joinaggregate": [
+                {
+                  "op": "max",
+                  "field": "psi_24h_daily_max",
+                  "as": "m"
+                }
+              ]
+            },
+            {
+              "filter": "datum.psi_24h_daily_max == datum.m"
+            },
+            {
+              "window": [
+                {
+                  "op": "row_number",
+                  "as": "r"
+                }
+              ]
+            },
+            {
+              "filter": "datum.r == 1"
+            },
+            {
+              "calculate": "timeFormat(datum.date, '%-d %b') + ': ' + datum.psi_24h_daily_max",
+              "as": "label"
+            }
+          ],
+          "layer": [
+            {
+              "mark": {
+                "type": "point",
+                "filled": true,
+                "size": 40,
+                "color": "#257de0",
+                "stroke": "#ffffff",
+                "strokeWidth": 1.2
+              },
+              "encoding": {
+                "x": {
+                  "field": "date",
+                  "type": "temporal",
+                  "timeUnit": "yearmonthdate"
+                },
+                "y": {
+                  "field": "psi_24h_daily_max",
+                  "type": "quantitative"
+                }
+              }
+            },
+            {
+              "mark": {
+                "type": "text",
+                "align": "left",
+                "dx": 7,
+                "dy": 2,
+                "baseline": "top",
+                "fontSize": 11,
+                "color": "#191919"
+              },
+              "encoding": {
+                "x": {
+                  "field": "date",
+                  "type": "temporal",
+                  "timeUnit": "yearmonthdate"
+                },
+                "y": {
+                  "field": "psi_24h_daily_max",
+                  "type": "quantitative"
+                },
+                "text": {
+                  "field": "label"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

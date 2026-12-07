@@ -1,0 +1,156 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Hotspots detected inside concessions linked to Singapore- and Malaysia-based corporate groups, Jan–Sep 2026, per WALHI.",
+  "title": {
+    "text": "Concessions linked to Singapore-based groups had eight times the hotspots of Malaysian ones",
+    "subtitle": "Hotspots detected inside concessions of companies affiliated with each group, January–September 2026, as compiled by WALHI"
+  },
+  "width": "container",
+  "height": {
+    "step": 22
+  },
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/walhi/chart_groups_hotspots_by_origin.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "companies": "number",
+        "hotspots_jan_sep_2026": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "format(datum.hotspots_jan_sep_2026, ',') + '  (' + datum.companies + (datum.companies == 1 ? ' company)' : ' companies)')",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "title": null,
+      "sort": "-x",
+      "axis": {
+        "labelLimit": 260,
+        "labelFontSize": 11.5,
+        "labelColor": "#191919"
+      }
+    },
+    "x": {
+      "field": "hotspots_jan_sep_2026",
+      "type": "quantitative",
+      "title": "Hotspots inside the group's concessions",
+      "scale": {
+        "domain": [
+          0,
+          1150
+        ]
+      },
+      "axis": {
+        "grid": true,
+        "tickCount": 5
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4,
+        "height": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "color": {
+          "field": "list_origin",
+          "type": "nominal",
+          "title": "Group headquarters (per WALHI)",
+          "scale": {
+            "domain": [
+              "Singapore",
+              "Malaysia"
+            ],
+            "range": [
+              "#257de0",
+              "#00b894"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "group",
+            "title": "Group"
+          },
+          {
+            "field": "list_origin",
+            "title": "Headquarters"
+          },
+          {
+            "field": "companies",
+            "type": "quantitative",
+            "title": "Companies"
+          },
+          {
+            "field": "hotspots_jan_sep_2026",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Hotspots, Jan–Sep 2026"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#191919"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "One dot per fire season: hotspots in Sumatra and Kalimantan vs days of unhealthy air in Singapore.",
+  "title": {
+    "text": "The more Indonesia burns, the more days Singapore breathes unhealthy air",
+    "subtitle": "Each dot is one fire season (June–October). Hover a dot for details."
+  },
+  "width": "container",
+  "height": 360,
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/out/fires_vs_singapore_psi_daily.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "date": "date",
+        "hotspots": "number",
+        "psi_24h_daily_max": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "calculate": "year(datum.date)",
+      "as": "year"
+    },
+    {
+      "calculate": "datum.psi_24h_daily_max > 100 ? 1 : 0",
+      "as": "bad"
+    },
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "hotspots",
+          "as": "hot"
+        },
+        {
+          "op": "sum",
+          "field": "bad",
+          "as": "bad_days"
+        },
+        {
+          "op": "max",
+          "field": "psi_24h_daily_max",
+          "as": "psi_max"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "lookup": "year",
+      "from": {
+        "data": {
+          "url": "data/out/enso_fire_years.csv",
+          "format": {
+            "type": "csv",
+            "parse": {
+              "year": "number"
+            }
+          }
+        },
+        "key": "year",
+        "fields": [
+          "el_nino_fire_year"
+        ]
+      }
+    },
+    {
+      "calculate": "lower(toString(datum.el_nino_fire_year)) == 'true' ? 'El Niño year' : 'Other year'",
+      "as": "kind"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "hot",
+      "type": "quantitative",
+      "title": "Hotspots in Sumatra and Kalimantan, June–October (log scale)",
+      "scale": {
+        "type": "log",
+        "domain": [
+          9000,
+          1000000
+        ]
+      },
+      "axis": {
+        "format": "~s",
+        "tickCount": 3
+      }
+    },
+    "y": {
+      "field": "bad_days",
+      "type": "quantitative",
+      "title": "Days with unhealthy air in Singapore (24-hr PSI above 100)",
+      "scale": {
+        "domain": [
+          0,
+          50
+        ]
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "point",
+        "size": 110,
+        "strokeWidth": 2,
+        "opacity": 1,
+        "fillOpacity": 1,
+        "color": "#f47230"
+      },
+      "encoding": {
+        "fill": {
+          "field": "kind",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "El Niño year",
+              "Other year"
+            ],
+            "range": [
+              "#f47230",
+              "#ffffff"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "top-left",
+            "symbolStrokeColor": "#f47230",
+            "symbolStrokeWidth": 2,
+            "symbolSize": 110,
+            "labelFontSize": 12
+          }
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Fire season"
+          },
+          {
+            "field": "hot",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Hotspots, Sumatra + Kalimantan"
+          },
+          {
+            "field": "bad_days",
+            "type": "quantitative",
+            "title": "Unhealthy days in Singapore"
+          },
+          {
+            "field": "psi_max",
+            "type": "quantitative",
+            "title": "Worst 24-hr PSI"
+          },
+          {
+            "field": "kind",
+            "title": "Type"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.bad_days > 0 || datum.kind == 'El Niño year'"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 9,
+        "dy": -9,
+        "fontSize": 11,
+        "color": "#191919"
+      },
+      "encoding": {
+        "text": {
+          "field": "year"
+        }
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.bad_days == 0 && datum.kind == 'Other year'"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "min",
+              "field": "hot",
+              "as": "hot"
+            },
+            {
+              "op": "values",
+              "as": "rows"
+            }
+          ]
+        },
+        {
+          "calculate": "0",
+          "as": "bad_days"
+        },
+        {
+          "calculate": "['Quiet years, no unhealthy days:', join(pluck(datum.rows, 'year'), ', ')]",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "dy": 14,
+        "fontSize": 10,
+        "color": "#666666"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}
