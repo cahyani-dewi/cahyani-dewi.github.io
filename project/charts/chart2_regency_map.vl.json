@@ -1,0 +1,207 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Hotspots per 1,000 km² by Indonesian regency, with a year slider.",
+  "title": {
+    "text": "Fires concentrate in South Sumatra, Kalimantan and Merauke",
+    "subtitle": "Hotspots per 1,000 km² by regency (kabupaten/kota). Drag the slider to change the year."
+  },
+  "width": "container",
+  "height": 380,
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "params": [
+    {
+      "name": "year",
+      "value": 2026,
+      "bind": {
+        "input": "range",
+        "min": 2015,
+        "max": 2026,
+        "step": 1,
+        "name": "Year "
+      }
+    }
+  ],
+  "projection": {
+    "type": "mercator"
+  },
+  "layer": [
+    {
+      "data": {
+        "url": "data/geo/idn_regencies.geojson",
+        "format": {
+          "type": "json",
+          "property": "features"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#efefef",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.3
+      }
+    },
+    {
+      "data": {
+        "url": "data/out/fires_yearly_by_regency.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "lookup": "regency_id",
+          "from": {
+            "data": {
+              "url": "data/geo/idn_regencies.geojson",
+              "format": {
+                "type": "json",
+                "property": "features"
+              }
+            },
+            "key": "properties.regency_id"
+          },
+          "as": "geo"
+        }
+      ],
+      "mark": {
+        "type": "geoshape",
+        "stroke": "#ffffff",
+        "strokeWidth": 0.3
+      },
+      "encoding": {
+        "shape": {
+          "field": "geo",
+          "type": "geojson"
+        },
+        "color": {
+          "field": "hotspots_per_1000km2",
+          "type": "quantitative",
+          "scale": {
+            "type": "threshold",
+            "domain": [
+              10,
+              25,
+              50,
+              100,
+              250,
+              1000
+            ],
+            "range": [
+              "#feedde",
+              "#fdd0a2",
+              "#fdae6b",
+              "#fd8d3c",
+              "#f16913",
+              "#d94801",
+              "#8c2d04"
+            ]
+          },
+          "legend": {
+            "title": "Hotspots per 1,000 km² (grey: none)",
+            "orient": "bottom",
+            "direction": "horizontal"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "regency",
+            "title": "Regency"
+          },
+          {
+            "field": "province",
+            "title": "Province"
+          },
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "hotspots",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Hotspots"
+          },
+          {
+            "field": "hotspots_per_1000km2",
+            "type": "quantitative",
+            "format": ",.1f",
+            "title": "Per 1,000 km²"
+          }
+        ]
+      }
+    },
+    {
+      "data": {
+        "url": "data/out/fires_yearly_by_regency.csv"
+      },
+      "transform": [
+        {
+          "filter": "datum.year == year"
+        },
+        {
+          "aggregate": [
+            {
+              "op": "sum",
+              "field": "hotspots",
+              "as": "total"
+            }
+          ]
+        },
+        {
+          "calculate": "toString(year) + ': ' + format(datum.total, ',') + ' hotspots'",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "top",
+        "fontSize": 15,
+        "fontWeight": 700,
+        "color": "#191919"
+      },
+      "encoding": {
+        "x": {
+          "value": 0
+        },
+        "y": {
+          "value": 0
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}
