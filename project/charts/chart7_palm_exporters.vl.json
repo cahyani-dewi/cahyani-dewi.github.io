@@ -1,0 +1,187 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Which corporate groups exported palm oil from Indonesia's 20 most fire-prone palm regencies, per Trase.",
+  "title": {
+    "text": "Four Singapore-based groups handle about half the palm oil from the worst-burning regencies",
+    "subtitle": "Share of palm oil exported from the 20 palm-producing regencies with the most hotspots (2018–2024), by exporting group. Pick a year."
+  },
+  "width": "container",
+  "height": {
+    "step": 26
+  },
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/out/trase_palm_exporters_top_fire_regencies.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "volume_t": "number",
+        "share": "number",
+        "rank": "number"
+      }
+    }
+  },
+  "params": [
+    {
+      "name": "yr",
+      "value": 2023,
+      "bind": {
+        "input": "select",
+        "options": [
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024
+        ],
+        "name": "Year "
+      }
+    }
+  ],
+  "transform": [
+    {
+      "filter": "datum.year == yr"
+    },
+    {
+      "calculate": "format(datum.share, '.0%') + '  (' + format(datum.volume_t / 1e6, '.2f') + ' Mt)'",
+      "as": "label"
+    }
+  ],
+  "encoding": {
+    "y": {
+      "field": "group",
+      "type": "nominal",
+      "title": null,
+      "sort": {
+        "field": "rank",
+        "order": "ascending"
+      },
+      "axis": {
+        "labelLimit": 240,
+        "labelFontSize": 11.5,
+        "labelColor": "#191919"
+      }
+    },
+    "x": {
+      "field": "share",
+      "type": "quantitative",
+      "title": "Share of exports from these regencies",
+      "scale": {
+        "domain": [
+          0,
+          0.3
+        ]
+      },
+      "axis": {
+        "format": ".0%",
+        "tickCount": 4,
+        "grid": true
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 4,
+        "height": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "color": {
+          "field": "hq",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "Singapore-based (per WALHI)",
+              "Other groups",
+              "Unknown"
+            ],
+            "range": [
+              "#257de0",
+              "#9a9a9a",
+              "#d0d0d0"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square"
+          }
+        },
+        "tooltip": [
+          {
+            "field": "group",
+            "title": "Exporting group"
+          },
+          {
+            "field": "hq",
+            "title": "Headquarters"
+          },
+          {
+            "field": "share",
+            "type": "quantitative",
+            "format": ".1%",
+            "title": "Share"
+          },
+          {
+            "field": "volume_t",
+            "type": "quantitative",
+            "format": ",",
+            "title": "Tonnes"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 5,
+        "fontSize": 11,
+        "color": "#191919"
+      },
+      "encoding": {
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}

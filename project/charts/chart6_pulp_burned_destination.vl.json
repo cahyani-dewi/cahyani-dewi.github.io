@@ -1,0 +1,191 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "description": "Burned area inside pulpwood concessions supplying Indonesia's pulp mills, by where the pulp went, per Trase.",
+  "title": {
+    "text": "Pulp from burned concessions increasingly ends up in China",
+    "subtitle": "Burned area inside the pulpwood concessions that supply Indonesia's pulp mills, linked to where the pulp went (hectares)"
+  },
+  "width": "container",
+  "height": 320,
+  "config": {
+    "font": "Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif",
+    "background": null,
+    "view": {
+      "stroke": null
+    },
+    "title": {
+      "anchor": "start",
+      "fontSize": 18,
+      "fontWeight": 700,
+      "color": "#191919",
+      "subtitleColor": "#666666",
+      "subtitleFontSize": 13,
+      "subtitlePadding": 6,
+      "offset": 14
+    },
+    "axis": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "gridColor": "#e6e6e6",
+      "domain": false,
+      "ticks": false,
+      "labelPadding": 6
+    },
+    "legend": {
+      "labelColor": "#666666",
+      "titleColor": "#666666",
+      "labelFontSize": 11,
+      "titleFontSize": 11
+    }
+  },
+  "data": {
+    "url": "data/out/trase_pulp_burned_by_destination.csv",
+    "format": {
+      "type": "csv",
+      "parse": {
+        "year": "number",
+        "burned_ha": "number",
+        "burned_peat_ha": "number",
+        "pulp_tonnes": "number"
+      }
+    }
+  },
+  "transform": [
+    {
+      "joinaggregate": [
+        {
+          "op": "sum",
+          "field": "burned_ha",
+          "as": "year_total"
+        }
+      ],
+      "groupby": [
+        "year"
+      ]
+    },
+    {
+      "calculate": "indexof([\"China\", \"Indonesia (domestic mills)\", \"Other countries\"], datum.destination_group)",
+      "as": "order"
+    }
+  ],
+  "encoding": {
+    "x": {
+      "field": "year",
+      "type": "ordinal",
+      "title": null,
+      "axis": {
+        "labelAngle": 0
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "stroke": "#ffffff",
+        "strokeWidth": 1.5,
+        "cornerRadiusTopLeft": 0,
+        "width": {
+          "band": 0.72
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "burned_ha",
+          "type": "quantitative",
+          "stack": "zero",
+          "title": null,
+          "axis": {
+            "labelExpr": "datum.value == 0 ? '0' : format(datum.value, '~s') + ' ha'",
+            "tickCount": 4
+          }
+        },
+        "color": {
+          "field": "destination_group",
+          "type": "nominal",
+          "title": null,
+          "scale": {
+            "domain": [
+              "China",
+              "Indonesia (domestic mills)",
+              "Other countries"
+            ],
+            "range": [
+              "#257de0",
+              "#f47230",
+              "#00b894"
+            ]
+          },
+          "legend": {
+            "orient": "top",
+            "direction": "horizontal",
+            "symbolType": "square"
+          }
+        },
+        "order": {
+          "field": "order",
+          "type": "quantitative"
+        },
+        "tooltip": [
+          {
+            "field": "year",
+            "title": "Year"
+          },
+          {
+            "field": "destination_group",
+            "title": "Pulp went to"
+          },
+          {
+            "field": "burned_ha",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Burned area (ha)"
+          },
+          {
+            "field": "burned_peat_ha",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "of which on peat (ha)"
+          },
+          {
+            "field": "pulp_tonnes",
+            "type": "quantitative",
+            "format": ",.0f",
+            "title": "Pulp (tonnes)"
+          }
+        ]
+      }
+    },
+    {
+      "transform": [
+        {
+          "filter": "datum.destination_group == 'China'"
+        },
+        {
+          "filter": "datum.year_total > 15000"
+        },
+        {
+          "calculate": "'China: ' + format(datum.burned_ha / datum.year_total, '.0%')",
+          "as": "label"
+        }
+      ],
+      "mark": {
+        "type": "text",
+        "baseline": "bottom",
+        "dy": -6,
+        "fontSize": 11,
+        "color": "#191919"
+      },
+      "encoding": {
+        "y": {
+          "field": "year_total",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ]
+}
