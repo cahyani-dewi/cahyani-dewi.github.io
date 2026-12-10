@@ -1,0 +1,12 @@
+item,all,like,london,rest,venues,label,xlab,dir
+Sausage roll,0.513,0.2,5.75,3.8,773,+51% → +20%,0.513,triangle-left
+Cheeseburger,0.462,0.182,11.625,7.95,1892,+46% → +18%,0.462,triangle-left
+Fish & chips,0.309,0.151,16.95,12.95,2512,+31% → +15%,0.309,triangle-left
+Guinness,0.2,0.2,6.0,5.0,651,+20% → +20%,0.2,circle
+Margherita,0.123,0.073,11.0,9.795,2422,+12% → +7%,0.123,triangle-left
+Pad thai,0.078,-0.02,12.4,11.5,409,+8% → -2%,0.078,triangle-left
+Latte,0.056,0.069,3.8,3.6,7031,+6% → +7%,0.069,triangle-right
+Chicken tikka masala,0.043,0.005,10.95,10.495,1223,+4% → 0%,0.043,triangle-left
+Flat white,0.029,0.025,3.6,3.5,5242,+3% → +2%,0.029,circle
+Cappuccino,0.0,0.0,3.5,3.5,6429,0% → 0%,0.0,circle
+Croissant,-0.013,-0.058,3.85,3.9,1114,-1% → -6%,-0.013,triangle-left
