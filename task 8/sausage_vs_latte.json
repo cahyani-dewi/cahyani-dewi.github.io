@@ -1,0 +1,179 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": [
+   "In London, the sausage roll is a pub dish"
+  ],
+  "subtitle": [
+   "Where sausage rolls appear on 2025 menus (share of venues).",
+   "Pub vs pub, London is slightly cheaper (£6.50 vs £6.95); café vs café, 20% dearer."
+  ]
+ },
+ "width": "container",
+ "height": 130,
+ "config": {
+  "font": "Inter, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "gridColor": "#e7e7e7",
+   "labelFontSize": 12,
+   "titleFontSize": 12,
+   "titleFontWeight": "normal"
+  },
+  "legend": {
+   "labelColor": "#444444",
+   "labelFontSize": 12
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#191919",
+   "fontSize": 17,
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 13,
+   "offset": 14
+  }
+ },
+ "data": {
+  "url": "https://raw.githubusercontent.com/cahyani-dewi/cahyani-dewi.github.io/refs/heads/main/task%208/cc8_sausage_roll_venues.csv",
+  "format": {
+   "type": "csv",
+   "parse": {
+    "order": "number",
+    "share": "number",
+    "venues": "number",
+    "price": "number",
+    "mid": "number"
+   }
+  }
+ },
+ "encoding": {
+  "y": {
+   "field": "area",
+   "type": "nominal",
+   "title": null,
+   "sort": [
+    "London",
+    "Rest of UK"
+   ],
+   "axis": {
+    "ticks": false,
+    "domain": false,
+    "labelFontSize": 13,
+    "labelPadding": 8
+   }
+  },
+  "x": {
+   "field": "share",
+   "type": "quantitative",
+   "stack": "normalize",
+   "title": null,
+   "axis": {
+    "format": ".0%",
+    "grid": false,
+    "tickCount": 5
+   }
+  },
+  "order": {
+   "field": "order"
+  }
+ },
+ "layer": [
+  {
+   "mark": {
+    "type": "bar",
+    "height": {
+     "band": 0.7
+    },
+    "stroke": "white",
+    "strokeWidth": 1.5
+   },
+   "encoding": {
+    "color": {
+     "field": "type",
+     "type": "nominal",
+     "title": null,
+     "sort": [
+      "Pubs & bars",
+      "Restaurants",
+      "Cafés",
+      "Bakeries",
+      "Takeaways",
+      "Other"
+     ],
+     "scale": {
+      "domain": [
+       "Pubs & bars",
+       "Restaurants",
+       "Cafés",
+       "Bakeries",
+       "Takeaways",
+       "Other"
+      ],
+      "range": [
+       "#f47230",
+       "#9c9c9c",
+       "#c9b8a6",
+       "#d8d0c4",
+       "#e4e4e4",
+       "#f0f0f0"
+      ]
+     },
+     "legend": {
+      "orient": "bottom",
+      "direction": "horizontal",
+      "columns": 3,
+      "symbolType": "square"
+     }
+    },
+    "tooltip": [
+     {
+      "field": "area",
+      "title": "Area"
+     },
+     {
+      "field": "type",
+      "title": "Venue type"
+     },
+     {
+      "field": "share",
+      "title": "Share of venues",
+      "format": ".0%"
+     },
+     {
+      "field": "price",
+      "title": "Median price (£)",
+      "format": ".2f"
+     },
+     {
+      "field": "venues",
+      "title": "Venues"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "fontSize": 12,
+    "color": "#191919"
+   },
+   "encoding": {
+    "x": {
+     "field": "mid",
+     "type": "quantitative",
+     "stack": null
+    },
+    "text": {
+     "field": "label"
+    },
+    "detail": {
+     "field": "type"
+    }
+   }
+  }
+ ]
+}
