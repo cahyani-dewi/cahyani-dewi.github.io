@@ -1,0 +1,440 @@
+{
+ "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+ "title": {
+  "text": [
+   "London's food premium shrinks",
+   "when you compare like with like"
+  ],
+  "subtitle": [
+   "Grey dot: London vs everywhere else, all venues.",
+   "Orange arrow: pubs vs pubs, caf\u00e9s vs caf\u00e9s, and so on."
+  ]
+ },
+ "width": "container",
+ "height": 380,
+ "config": {
+  "font": "Inter, sans-serif",
+  "view": {
+   "stroke": null
+  },
+  "axis": {
+   "labelColor": "#666666",
+   "titleColor": "#666666",
+   "gridColor": "#e7e7e7",
+   "labelFontSize": 12,
+   "titleFontSize": 12,
+   "titleFontWeight": "normal"
+  },
+  "legend": {
+   "labelColor": "#444444",
+   "labelFontSize": 12
+  },
+  "title": {
+   "anchor": "start",
+   "color": "#191919",
+   "fontSize": 17,
+   "subtitleColor": "#666666",
+   "subtitleFontSize": 13,
+   "offset": 14
+  }
+ },
+ "data": {
+  "values": [
+   {
+    "item": "Sausage roll",
+    "all": 0.513,
+    "like": 0.2,
+    "london": 5.75,
+    "rest": 3.8,
+    "venues": 773,
+    "label": "+51% \u2192 +20%",
+    "xlab": 0.513,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Cheeseburger",
+    "all": 0.462,
+    "like": 0.182,
+    "london": 11.625,
+    "rest": 7.95,
+    "venues": 1892,
+    "label": "+46% \u2192 +18%",
+    "xlab": 0.462,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Fish & chips",
+    "all": 0.309,
+    "like": 0.151,
+    "london": 16.95,
+    "rest": 12.95,
+    "venues": 2512,
+    "label": "+31% \u2192 +15%",
+    "xlab": 0.309,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Guinness",
+    "all": 0.2,
+    "like": 0.2,
+    "london": 6.0,
+    "rest": 5.0,
+    "venues": 651,
+    "label": "+20% \u2192 +20%",
+    "xlab": 0.2,
+    "dir": "circle"
+   },
+   {
+    "item": "Margherita",
+    "all": 0.123,
+    "like": 0.073,
+    "london": 11.0,
+    "rest": 9.795,
+    "venues": 2422,
+    "label": "+12% \u2192 +7%",
+    "xlab": 0.123,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Pad thai",
+    "all": 0.078,
+    "like": -0.02,
+    "london": 12.4,
+    "rest": 11.5,
+    "venues": 409,
+    "label": "+8% \u2192 -2%",
+    "xlab": 0.078,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Latte",
+    "all": 0.056,
+    "like": 0.069,
+    "london": 3.8,
+    "rest": 3.6,
+    "venues": 7031,
+    "label": "+6% \u2192 +7%",
+    "xlab": 0.069,
+    "dir": "triangle-right"
+   },
+   {
+    "item": "Chicken tikka masala",
+    "all": 0.043,
+    "like": 0.005,
+    "london": 10.95,
+    "rest": 10.495,
+    "venues": 1223,
+    "label": "+4% \u2192 0%",
+    "xlab": 0.043,
+    "dir": "triangle-left"
+   },
+   {
+    "item": "Flat white",
+    "all": 0.029,
+    "like": 0.025,
+    "london": 3.6,
+    "rest": 3.5,
+    "venues": 5242,
+    "label": "+3% \u2192 +2%",
+    "xlab": 0.029,
+    "dir": "circle"
+   },
+   {
+    "item": "Cappuccino",
+    "all": 0.0,
+    "like": 0.0,
+    "london": 3.5,
+    "rest": 3.5,
+    "venues": 6429,
+    "label": "0% \u2192 0%",
+    "xlab": 0.0,
+    "dir": "circle"
+   },
+   {
+    "item": "Croissant",
+    "all": -0.013,
+    "like": -0.058,
+    "london": 3.85,
+    "rest": 3.9,
+    "venues": 1114,
+    "label": "-1% \u2192 -6%",
+    "xlab": -0.013,
+    "dir": "triangle-left"
+   }
+  ]
+ },
+ "encoding": {
+  "y": {
+   "field": "item",
+   "type": "nominal",
+   "sort": [
+    "Sausage roll",
+    "Cheeseburger",
+    "Fish & chips",
+    "Guinness",
+    "Margherita",
+    "Pad thai",
+    "Latte",
+    "Chicken tikka masala",
+    "Flat white",
+    "Cappuccino",
+    "Croissant"
+   ],
+   "title": null,
+   "axis": {
+    "ticks": false,
+    "domain": false,
+    "labelPadding": 8,
+    "labelFontSize": 12
+   }
+  }
+ },
+ "layer": [
+  {
+   "data": {
+    "values": [
+     {
+      "x": 0
+     }
+    ]
+   },
+   "mark": {
+    "type": "rule",
+    "color": "#9c9c9c",
+    "strokeDash": [
+     4,
+     3
+    ]
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "x"
+    },
+    "y": null
+   }
+  },
+  {
+   "mark": {
+    "type": "rule",
+    "color": "#f7b48f",
+    "strokeWidth": 2.5
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "all"
+    },
+    "x2": {
+     "field": "like"
+    }
+   }
+  },
+  {
+   "mark": {
+    "type": "circle",
+    "size": 110,
+    "color": "#c2c2c2",
+    "opacity": 1
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "all"
+    },
+    "tooltip": [
+     {
+      "field": "item",
+      "title": "Item"
+     },
+     {
+      "field": "all",
+      "title": "All venues",
+      "format": "+.0%"
+     },
+     {
+      "field": "london",
+      "title": "London median (\u00a3)",
+      "format": ".2f"
+     },
+     {
+      "field": "rest",
+      "title": "Rest of UK median (\u00a3)",
+      "format": ".2f"
+     },
+     {
+      "field": "venues",
+      "title": "Venues",
+      "format": ","
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "point",
+    "filled": true,
+    "size": 120,
+    "color": "#f47230",
+    "opacity": 1
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "like"
+    },
+    "shape": {
+     "field": "dir",
+     "type": "nominal",
+     "scale": null
+    },
+    "tooltip": [
+     {
+      "field": "item",
+      "title": "Item"
+     },
+     {
+      "field": "like",
+      "title": "Like for like",
+      "format": "+.0%"
+     },
+     {
+      "field": "all",
+      "title": "All venues",
+      "format": "+.0%"
+     }
+    ]
+   }
+  },
+  {
+   "mark": {
+    "type": "text",
+    "align": "left",
+    "dx": 12,
+    "fontSize": 11.5,
+    "color": "#444444"
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "xlab"
+    },
+    "text": {
+     "field": "label"
+    }
+   }
+  },
+  {
+   "data": {
+    "values": [
+     {
+      "item": "Sausage roll",
+      "x": 0.513,
+      "t": "All venues"
+     },
+     {
+      "item": "Sausage roll",
+      "x": 0.2,
+      "t": "Like for like"
+     }
+    ]
+   },
+   "mark": {
+    "type": "text",
+    "dy": -15,
+    "fontSize": 11,
+    "fontWeight": "bold"
+   },
+   "encoding": {
+    "x": {
+     "type": "quantitative",
+     "title": "London price vs the rest of the UK, 2025",
+     "axis": {
+      "format": "+.0%",
+      "tickCount": 6
+     },
+     "scale": {
+      "domain": [
+       -0.1,
+       0.65
+      ]
+     },
+     "field": "x"
+    },
+    "text": {
+     "field": "t"
+    },
+    "color": {
+     "field": "t",
+     "type": "nominal",
+     "scale": {
+      "domain": [
+       "All venues",
+       "Like for like"
+      ],
+      "range": [
+       "#9c9c9c",
+       "#f47230"
+      ]
+     },
+     "legend": null
+    }
+   }
+  }
+ ]
+}
