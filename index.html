@@ -3,12 +3,57 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Cahyani Dewi | Public Policy &amp; Data</title>
+    <title>Cahyani Dewi | Indonesia’s Forest Fires, Haze and Public Policy</title>
 
     <!-- Fonts + shared site style + landing-page style -->
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/home.css">
+
+    <!-- Landing page as a single section-->
+    <style>
+        .landing {
+            min-height: calc(100vh - 58px - 70px);
+            display: flex; align-items: center;
+            padding: 56px 24px;
+        }
+        .landing-inner { width: 100%; max-width: 1000px; margin: 0 auto; }
+        .landing-top { display: flex; align-items: center; gap: 40px; margin-bottom: 40px; }
+        .landing-text { flex: 1 1 auto; }
+        .landing .eyebrow {
+            font-family: "Inter", system-ui, sans-serif; font-size: 13px; font-weight: 600;
+            letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px;
+        }
+        .landing h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); line-height: 1.1; margin: 0 0 16px; }
+        .landing .intro { font-size: 1.1rem; color: var(--muted); max-width: 40em; margin: 0 0 14px; }
+        .landing .social { display: flex; gap: 20px; font-family: "Inter", system-ui, sans-serif; font-size: 15px; }
+        .landing .social a { text-decoration: none; border-bottom: 1px solid currentColor; }
+        .landing-photo img {
+            width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
+            border: 4px solid var(--card); box-shadow: 0 0 0 2px var(--banner-to);
+        }
+
+        .directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+        .dir-card {
+            display: flex; flex-direction: column; gap: 10px;
+            background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+            padding: 28px 30px; text-decoration: none; color: var(--ink);
+            transition: transform .2s, box-shadow .2s, border-color .2s;
+        }
+        .dir-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); border-color: var(--accent); }
+        .dir-card .eyebrow { margin: 0; font-size: 12px; }
+        .dir-card .card-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
+        .dir-card .card-text { font-size: 1rem; color: var(--muted); line-height: 1.6; }
+        .dir-card .card-link { margin-top: auto; padding-top: 6px; font-family: "Inter", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--accent); }
+
+        @media (max-width: 760px) {
+            .landing { padding: 36px 16px; min-height: 0; }
+            .landing-top { flex-direction: column-reverse; align-items: flex-start; gap: 20px; margin-bottom: 28px; }
+            .landing-photo img { width: 120px; height: 120px; }
+            .directory { grid-template-columns: 1fr; gap: 16px; }
+            .dir-card { padding: 22px 20px; }
+        }
+    </style>
 </head>
 
 <body>
@@ -20,113 +65,45 @@
             <a href="index.html" class="current">Home</a>
             <a href="project/fires.html">Project</a>
             <a href="portfolio.html">Portfolio</a>
-            <a href="about.html">About</a>
         </div>
     </nav>
 
-    <!-- ===== HERO ===== -->
-    <section class="home-hero">
-        <div class="hero-text">
-            <p class="eyebrow">PUBLIC POLICY · DATA · SOUTHEAST ASIA</p>
-            <h1>Using data to make education gaps in Indonesia visible.</h1>
-            <p class="intro">I’m Cahyani, an MPA student at the London School of Economics. Before LSE I spent around seven years managing P&amp;L and monetisation growth at tech companies across Southeast Asia and the Middle East.</p>
-            <div class="buttons">
-                <a class="btn btn-primary" href="project.html">Explore my project</a>
-                <a class="btn btn-outline" href="portfolio.html">See my portfolio</a>
-            </div>
-            <div class="social">
-                <a href="https://www.linkedin.com/in/cahyanianisa/">LinkedIn</a>
-                <a href="https://www.github.com/cahyani-dewi">GitHub</a>
-            </div>
-        </div>
+    <!-- ===== THE ONE SECTION: introduction + directory ===== -->
+    <main class="landing">
+        <div class="landing-inner">
 
-        <div class="hero-photo">
-            <div class="photo-ring">
-                <img src="assets/photo.jpg" alt="Portrait of Cahyani Dewi">
+            <div class="landing-top">
+                <div class="landing-text">
+                    <p class="eyebrow">Public policy · Data · Indonesia’s forests</p>
+                    <h1>Using data to trace Indonesia’s forest fires, from the burning land to the haze and the money behind it.</h1>
+                    <p class="intro">I’m Cahyani, an MPA student at the London School of Economics. Before LSE I spent around seven years managing P&amp;L and monetisation growth at tech companies across Southeast Asia and the Middle East. My current work follows Indonesia’s deforestation and peatland fires: where the land burns, whose concessions it burns in, how the smoke reaches Singapore, and who buys what the cleared land produces.</p>
+                    <div class="social">
+                        <a href="https://www.linkedin.com/in/cahyanianisa/">LinkedIn</a>
+                        <a href="https://www.github.com/cahyani-dewi">GitHub</a>
+                    </div>
+                </div>
+                <div class="landing-photo">
+                    <img src="assets/photo.jpg" alt="Portrait of Cahyani Dewi">
+                </div>
             </div>
-            <div class="exploring-card">
-                <p class="eyebrow small">CURRENTLY EXPLORING</p>
-                <p class="card-title">Education in Indonesia</p>
-                <p class="card-text">How spending, students and schools compare across provinces, ASEAN and the world.</p>
-            </div>
-        </div>
-    </section>
 
-    <!-- ===== FEATURED WORK ===== -->
-    <section class="home-band" id="work">
-        <div class="home-wrap">
-            <p class="eyebrow">FEATURED WORK</p>
-            <h2>What I’m building at LSE</h2>
-            <div class="work-grid">
-                <a class="work-card" href="project.html">
-                    <span class="eyebrow small">FINAL PROJECT · PP434</span>
-                    <span class="card-title">Education in Indonesia</span>
-                    <span class="card-text">Interactive maps and charts on education spending, students and schools by province, with ASEAN and global comparisons.</span>
+            <div class="directory">
+                <a class="dir-card" href="project/fires.html">
+                    <span class="eyebrow">Final project · PP434</span>
+                    <span class="card-title">Fires, Smoke and Money: Following Indonesia’s Haze</span>
+                    <span class="card-text">A data story on Indonesia’s forest fires: when and where they burn, whose land is burning, how the smoke reaches Singapore, and who buys what the land produces.</span>
                     <span class="card-link">View project →</span>
                 </a>
-                <a class="work-card" href="portfolio.html">
-                    <span class="eyebrow small">PORTFOLIO · 9 TASKS</span>
+                <a class="dir-card" href="portfolio.html">
+                    <span class="eyebrow">Portfolio · 9 tasks</span>
                     <span class="card-title">Data Visualisation Portfolio</span>
                     <span class="card-text">Weekly tasks for Automated Data for Public Policy: hosting, building charts, policy debate, replication, APIs, dashboards and maps.</span>
                     <span class="card-link">See the tasks →</span>
                 </a>
-                <a class="work-card" href="about.html">
-                    <span class="eyebrow small">ABOUT</span>
-                    <span class="card-title">My story</span>
-                    <span class="card-text">From growth and monetisation in tech to public policy, and why I care about education in Indonesia.</span>
-                    <span class="card-link">Read more →</span>
-                </a>
             </div>
+
         </div>
-    </section>
-
-    <!-- ===== UPCOMING WORK & WRITING ===== -->
-    <section class="home-wrap writing" id="writing">
-        <div class="writing-intro">
-            <p class="eyebrow">UPCOMING WORK &amp; WRITING</p>
-            <h2>From my LSE courses</h2>
-            <p>Projects, essays and articles I’m working on across my modules. New pieces will appear here as they’re published.</p>
-        </div>
-
-        <div class="writing-list">
-            <!-- One row per piece. Copy a whole <a class="writing-row"> ... </a> block to add another. -->
-            <a class="writing-row" href="project.html">
-                <span class="row-meta">
-                    <span class="course">PP434</span>
-                    <span class="tag tag-progress">In progress</span>
-                </span>
-                <span class="row-body">
-                    <span class="row-title">Education in Indonesia: spending, students and schools</span>
-                    <span class="row-text">Final project for Automated Data for Public Policy: interactive maps comparing provinces, ASEAN and the world.</span>
-                </span>
-                <span class="card-link">Project →</span>
-            </a>
-
-            <a class="writing-row" href="#writing">
-                <span class="row-meta">
-                    <span class="course">PP440</span>
-                    <span class="tag tag-soon">Coming soon</span>
-                </span>
-                <span class="row-body">
-                    <span class="row-title">[YOUR ARTICLE TITLE]</span>
-                    <span class="row-text">[One line on the question it answers] · Micro and Macroeconomics for Public Policy</span>
-                </span>
-                <span class="card-link">Article →</span>
-            </a>
-
-            <a class="writing-row" href="#writing">
-                <span class="row-meta">
-                    <span class="course">[COURSE CODE]</span>
-                    <span class="tag tag-soon">Coming soon</span>
-                </span>
-                <span class="row-body">
-                    <span class="row-title">[YOUR ARTICLE OR ESSAY TITLE]</span>
-                    <span class="row-text">[One line on what it covers] · [Course name]</span>
-                </span>
-                <span class="card-link">Read →</span>
-            </a>
-        </div>
-    </section>
+    </main>
 
     <!-- ===== FOOTER ===== -->
     <footer class="home-footer">
