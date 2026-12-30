@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="assets/style.css">
     <link rel="stylesheet" href="assets/home.css">
 
-    <!-- Landing page as a single section-->
+    <!-- Landing page as a single section: a short introduction and two cards, one for the project, one for the portfolio -->
     <style>
         .landing {
             min-height: calc(100vh - 58px - 70px);   /* fills the screen between the menu bar and the footer */
@@ -40,6 +40,7 @@
         .dir-card .eyebrow { margin: 0; font-size: 12px; }
         .dir-card .card-title { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.75rem; font-weight: 600; line-height: 1.2; }
         .dir-card .card-text { font-size: 1rem; color: var(--muted); line-height: 1.6; }
+        .landing .intro, .dir-card .card-text { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
         .dir-card .card-link { margin-top: auto; padding-top: 6px; font-family: "Inter", system-ui, sans-serif; font-size: 15px; font-weight: 600; color: var(--accent); }
 
         @media (max-width: 760px) {
@@ -71,7 +72,7 @@
                 <div class="landing-text">
                     <p class="eyebrow">Public policy · Data · Indonesia’s forests</p>
                     <h1>Using data to trace Indonesia’s forest fires, from the burning land to the haze and the money behind it.</h1>
-                    <p class="intro">I’m Cahyani, an MPA student at the London School of Economics. Before LSE I spent around seven years managing P&amp;L and monetisation growth at tech companies across Southeast Asia and the Middle East. My current project follows Indonesia’s deforestation and peatland fires: where the land burns, whose concessions it burns in, and who buys what the cleared land produces.</p>
+                    <p class="intro">I’m Cahyani, an MPA student at the London School of Economics. Before LSE I spent around seven years managing P&amp;L and monetisation growth at tech companies across Southeast Asia and the Middle East. My current work follows Indonesia’s deforestation and peatland fires: where the land burns, whose concessions it burns in, how the smoke reaches Singapore, and who buys what the cleared land produces.</p>
                     <div class="social">
                         <a href="https://www.linkedin.com/in/cahyanianisa/">LinkedIn</a>
                         <a href="https://www.github.com/cahyani-dewi">GitHub</a>
@@ -83,11 +84,11 @@
                 <a class="dir-card" href="project/fires.html">
                     <span class="eyebrow">Final project · PP434</span>
                     <span class="card-title">Fires, Smoke and Money: Following Indonesia’s Haze</span>
-                    <span class="card-text">A data story on Indonesia’s forest fires: when and where they burn, whose land is burning, how far the haze goes, and who buys what the land produces.</span>
+                    <span class="card-text">A data story on Indonesia’s forest fires: when and where they burn, whose land is burning, how the smoke reaches Singapore, and who buys what the land produces.</span>
                     <span class="card-link">View project →</span>
                 </a>
                 <a class="dir-card" href="portfolio.html">
-                    <span class="eyebrow">Portfolio · 10 tasks</span>
+                    <span class="eyebrow">Portfolio · 9 tasks</span>
                     <span class="card-title">Data Visualisation Portfolio</span>
                     <span class="card-text">Weekly tasks for Automated Data for Public Policy: hosting, building charts, policy debate, replication, APIs, dashboards and maps.</span>
                     <span class="card-link">See the tasks →</span>
