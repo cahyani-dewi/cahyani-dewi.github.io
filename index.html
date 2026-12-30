@@ -13,7 +13,7 @@
     <!-- Landing page as a single section-->
     <style>
         .landing {
-            min-height: calc(100vh - 58px - 70px);
+            min-height: calc(100vh - 58px - 70px);   /* fills the screen between the menu bar and the footer */
             display: flex; align-items: center;
             padding: 56px 24px;
         }
@@ -28,10 +28,6 @@
         .landing .intro { font-size: 1.1rem; color: var(--muted); max-width: 40em; margin: 0 0 14px; }
         .landing .social { display: flex; gap: 20px; font-family: "Inter", system-ui, sans-serif; font-size: 15px; }
         .landing .social a { text-decoration: none; border-bottom: 1px solid currentColor; }
-        .landing-photo img {
-            width: 180px; height: 180px; border-radius: 50%; object-fit: cover;
-            border: 4px solid var(--card); box-shadow: 0 0 0 2px var(--banner-to);
-        }
 
         .directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
         .dir-card {
@@ -48,8 +44,7 @@
 
         @media (max-width: 760px) {
             .landing { padding: 36px 16px; min-height: 0; }
-            .landing-top { flex-direction: column-reverse; align-items: flex-start; gap: 20px; margin-bottom: 28px; }
-            .landing-photo img { width: 120px; height: 120px; }
+            .landing-top { margin-bottom: 28px; }
             .directory { grid-template-columns: 1fr; gap: 16px; }
             .dir-card { padding: 22px 20px; }
         }
@@ -81,9 +76,6 @@
                         <a href="https://www.linkedin.com/in/cahyanianisa/">LinkedIn</a>
                         <a href="https://www.github.com/cahyani-dewi">GitHub</a>
                     </div>
-                </div>
-                <div class="landing-photo">
-                    <img src="assets/photo.jpg" alt="Portrait of Cahyani Dewi">
                 </div>
             </div>
 
